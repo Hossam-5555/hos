@@ -16,6 +16,7 @@ class Notificationcontroller extends GetxController {
 
   Myservisec myservisec = Get.put(Myservisec());
   String? get usertype => myservisec.sharedPreferences.getString("usertype");
+  bool get isadmin => usertype == "admin";
   Notificationdata notificationdata = Notificationdata(Get.find());
   int? get userid => myservisec.sharedPreferences.getInt("id");
 
@@ -45,7 +46,7 @@ class Notificationcontroller extends GetxController {
         notificationlist[index].isActive = true;
         update();
       }
-       await notificationdata.markasread(id);
+      await notificationdata.markasread(id);
 
       // هنا ممكن تحط كود فتح الإشعار مستقبلاً
       return;
@@ -125,7 +126,6 @@ class Notificationcontroller extends GetxController {
     statusrequest = Statusrequest.loading;
     update();
     var response = await notificationdata.getNotificationsData();
-
     statusrequest = handling(response);
     if (Statusrequest.success == statusrequest && response['status'] == true) {
       notificationlist.clear();
@@ -145,7 +145,7 @@ class Notificationcontroller extends GetxController {
   }
 
   // 📥 جلب البيانات الحقيقية المتوافقة مع دالة index() بالباك إند
-  Future<void> getNotifications() async {
+  Future<void> getNotificationsadmin() async {
     notificationlist.clear();
     statusrequest = Statusrequest.loading;
     update();
@@ -172,10 +172,10 @@ class Notificationcontroller extends GetxController {
     }
     update();
   }
-  
- late IconData iconData;
- late Color colors;
- void iconstype(String title) {
+
+  late IconData iconData;
+  late Color colors;
+  void iconstype(String title) {
     switch (title) {
       case "new Order":
         iconData = Icons.card_giftcard;
@@ -197,18 +197,10 @@ class Notificationcontroller extends GetxController {
     }
   }
 
-
-
-
-
-
-
-
-
   @override
   void onInit() {
-    if (usertype == "admin") {
-      getNotifications();
+    if (isadmin) {
+      getNotificationsadmin();
     } else {
       getnotifier();
     }

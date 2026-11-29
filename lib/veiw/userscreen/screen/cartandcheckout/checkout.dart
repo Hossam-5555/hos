@@ -130,9 +130,7 @@ class Checkout extends StatelessWidget {
                 _buildCard(
                   context: context,
                   w: w,
-                  child: c.statusrequest == Statusrequest.loading
-                      ? const Center(child: CircularProgressIndicator())
-                      : c.listaddresdata.isEmpty
+                  child: c.listaddresdata.isEmpty
                       ? ListTile(
                           contentPadding: EdgeInsets.zero,
                           onTap: () => Get.to(() => AddNewAddres()),

@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hos/core/conistant/app_colors.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
 // ─────────────────────────────────────────
@@ -47,15 +47,18 @@ class CustomBottomNavBar extends StatelessWidget {
 
     return AnimatedSlide(
       offset: visible ? Offset.zero : const Offset(0, 2),
-      duration: const Duration(milliseconds: 100),
+      duration: const Duration(milliseconds: 150),
       curve: Curves.easeInQuad,
       child: IgnorePointer(
         ignoring: !visible,
         child: LiquidGlassLayer(
+          settings: LiquidGlassSettings(
+            glassColor: AppColors.white.withAlpha(50),
+          ),
           child: LiquidGlass(
             shape: LiquidRoundedSuperellipse(borderRadius: 40),
             child: Container(
-              padding: EdgeInsets.all(5),
+              padding: EdgeInsets.all(6),
               width: width * 0.9,
               height: 65,
               decoration: BoxDecoration(
@@ -71,9 +74,9 @@ class CustomBottomNavBar extends StatelessWidget {
                       onTap: () => onTap(index),
                       child: AnimatedContainer(
                         // margin: const EdgeInsets.symmetric(horizontal: 5),
-                        duration: const Duration(milliseconds: 250),
+                        duration: const Duration(milliseconds: 100),
                         decoration: BoxDecoration(
-                          color: isSelected ? Colors.black : null,
+                          color: isSelected ? AppColors.buttoncolor : null,
                           borderRadius: BorderRadius.circular(40),
                         ),
                         child: Column(
