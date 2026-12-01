@@ -348,75 +348,60 @@ class Checkout extends StatelessWidget {
     double w,
     double h,
     double Function(double) sp,
-  ) {
-    Get.bottomSheet(
-      Center(
-        heightFactor: 1,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: Container(
-            padding: EdgeInsets.all((w * 0.05).clamp(16.0, 24.0)),
-            decoration: BoxDecoration(
-              color: context.isDarkMode
-                  ? const Color(0xFF121212)
-                  : Colors.white,
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(24),
-              ),
+  ) async {
+    await showModalBottomSheet(
+      context: Get.context!,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              "shipping address".tr,
+              style: TextStyle(fontSize: sp(18), fontWeight: FontWeight.bold),
             ),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    "shipping address".tr,
-                    style: TextStyle(
-                      fontSize: sp(18),
-                      fontWeight: FontWeight.bold,
-                    ),
+            SizedBox(height: h * 0.02),
+            ...c.listaddresdata.map(
+              (addr) => Obx(
+                () => RadioListTile<int>(
+                  value: addr.id ?? 0,
+                  groupValue: c.selectedAddress.value?.id,
+                  activeColor: Colors.green,
+                  title: Text(
+                    addr.phone ?? "",
+                    style: TextStyle(fontSize: sp(14)),
                   ),
-                  SizedBox(height: h * 0.02),
-                  ...c.listaddresdata.map(
-                    (addr) => Obx(
-                      () => RadioListTile<int>(
-                        value: addr.id ?? 0,
-                        groupValue: c.selectedAddress.value?.id,
-                        activeColor: Colors.green,
-                        title: Text(
-                          addr.phone ?? "",
-                          style: TextStyle(fontSize: sp(14)),
-                        ),
-                        subtitle: Text(
-                          addr.street ?? "",
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: sp(12),
-                          ),
-                        ),
+                  subtitle: Text(
+                    addr.street ?? "",
+                    style: TextStyle(color: Colors.grey, fontSize: sp(12)),
+                  ),
 
-                        onChanged: (val) {
-                          if (val != null) {
-                            c.chooseAddres(addr);
-                            Get.back();
-                          }
-                        },
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: h * 0.015),
-                  Checkbutton(
-                    width: w > 600 ? 550 : w,
-                    buttonColor: Colors.black,
-                    onTap: () {
+                  onChanged: (val) {
+                    if (val != null) {
+                      c.chooseAddres(addr);
                       Get.back();
-                      Get.to(() => AddNewAddres());
-                    },
-                    buttonName: "Add new address".tr,
-                  ),
-                ],
+                    }
+                  },
+                ),
               ),
             ),
-          ),
+            SizedBox(height: h * 0.015),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Checkbutton(
+                width: w > 600 ? 550 : w,
+                buttonColor: Colors.black,
+                onTap: () {
+                  Get.back();
+                  Get.to(() => AddNewAddres());
+                },
+                buttonName: "Add new address".tr,
+              ),
+            ),
+          ],
         ),
       ),
     );
