@@ -57,7 +57,14 @@ class Homescreen extends StatelessWidget {
         appBarColor: controller.Currentpage == 2 && cart.data.isNotEmpty
             ? Theme.of(context).cardColor
             : null,
-        actionsBuilder: (index) => index != 1 ? [_notificationButton()] : [],
+        actionsBuilder: (index) => index != 1
+            ? [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8.0),
+                  child: _notificationButton(),
+                ),
+              ]
+            : [],
       ),
     );
   }

@@ -22,7 +22,6 @@ class ViewMyAddres extends StatelessWidget {
         child: Appbarbackicon(herotag: '', title: 'Saved Addresses'.tr),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: Theme.of(context).colorScheme.onSecondary,
         onPressed: () => Get.toNamed(Approute.addnewaddres),
         icon: const Icon(Icons.add_location_alt_outlined),
         label: Text('add'.tr),
@@ -45,8 +44,8 @@ class ViewMyAddres extends StatelessWidget {
                 final crossAxisCount = width >= 1100
                     ? 3
                     : width >= 600
-                        ? 2
-                        : 2;
+                    ? 2
+                    : 2;
                 final spacing = width < 600 ? 12.0 : 18.0;
                 final maxWidth = width > 1200 ? 1200.0 : width;
 
@@ -57,8 +56,8 @@ class ViewMyAddres extends StatelessWidget {
                       padding: EdgeInsets.all(spacing),
                       gridDelegate:
                           SliverSimpleGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: crossAxisCount,
-                      ),
+                            crossAxisCount: crossAxisCount,
+                          ),
                       mainAxisSpacing: spacing,
                       crossAxisSpacing: spacing,
                       itemCount: controller.listaddresdata.length,
@@ -296,17 +295,10 @@ class AddressCard extends StatelessWidget {
     );
   }
 
-  Widget _infoChip(
-    IconData icon,
-    String label, {
-    required bool compact,
-  }) {
+  Widget _infoChip(IconData icon, String label, {required bool compact}) {
     return Container(
       constraints: const BoxConstraints(maxWidth: double.infinity),
-      padding: EdgeInsets.symmetric(
-        horizontal: compact ? 8 : 10,
-        vertical: 6,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: compact ? 8 : 10, vertical: 6),
       decoration: BoxDecoration(
         color: AppColors.lightSurface.withAlpha(38),
         borderRadius: BorderRadius.circular(20),

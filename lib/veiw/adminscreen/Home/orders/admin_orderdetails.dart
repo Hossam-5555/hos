@@ -344,71 +344,142 @@ class AdminOrderdetails extends StatelessWidget {
       return;
     }
 
-    Get.bottomSheet(
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-        decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              "Order Actions",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        return DraggableScrollableSheet(
+          initialChildSize: 0.3,
+          minChildSize: 0.2,
+          maxChildSize: 0.8,
+          expand: false,
+          builder: (context, scrollController) {
+            return ListView(
+              controller: scrollController,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              children: [
+                const Text(
+                  "Order Actions",
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
 
-            const SizedBox(height: 5),
+                const SizedBox(height: 5),
 
-            Text(
-              "Change the current order status",
-              style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
-            ),
+                Text(
+                  "Change the current order status",
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                ),
 
-            const Divider(height: 25),
+                const Divider(height: 25),
 
-            if (currentStatus == 'pending') ...[
-              _buildStatusTile(
-                "Accept & Process Order",
-                controller.statusColor,
-                () => controller.updateStatus('processing'),
-              ),
+                if (currentStatus == 'pending') ...[
+                  _buildStatusTile(
+                    "Accept & Process Order",
+                    controller.statusColor,
+                    () => controller.updateStatus('processing'),
+                  ),
 
-              _buildStatusTile(
-                "Cancel Order",
-                Colors.red,
-                () => controller.updateStatus('cancelled'),
-              ),
-            ],
+                  _buildStatusTile(
+                    "Cancel Order",
+                    Colors.red,
+                    () => controller.updateStatus('cancelled'),
+                  ),
+                ],
 
-            if (currentStatus == 'processing') ...[
-              _buildStatusTile(
-                "Assign / Ship to Courier",
-                controller.statusColor,
-                () => controller.updateStatus('shipped'),
-              ),
+                if (currentStatus == 'processing') ...[
+                  _buildStatusTile(
+                    "Assign / Ship to Courier",
+                    controller.statusColor,
+                    () => controller.updateStatus('shipped'),
+                  ),
 
-              _buildStatusTile(
-                "Cancel Order",
-                Colors.red,
-                () => controller.updateStatus('cancelled'),
-              ),
-            ],
+                  _buildStatusTile(
+                    "Cancel Order",
+                    Colors.red,
+                    () => controller.updateStatus('cancelled'),
+                  ),
+                ],
 
-            if (currentStatus == 'shipped') ...[
-              _buildStatusTile(
-                "Mark as Delivered",
-                controller.statusColor,
-                () => controller.updateStatus('delivered'),
-              ),
-            ],
-          ],
-        ),
-      ),
-      backgroundColor: Colors.transparent,
+                if (currentStatus == 'shipped') ...[
+                  _buildStatusTile(
+                    "Mark as Delivered",
+                    controller.statusColor,
+                    () => controller.updateStatus('delivered'),
+                  ),
+                ],
+              ],
+            );
+          },
+        );
+      },
     );
+
+    // Get.bottomSheet(
+    //   Container(
+    //     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+    //     decoration: BoxDecoration(
+    // color: Theme.of(context).scaffoldBackgroundColor,
+    //       borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+    //     ),
+    //     child: Column(
+    //       mainAxisSize: MainAxisSize.min,
+    //       crossAxisAlignment: CrossAxisAlignment.start,
+    //       children: [
+    //         const Text(
+    //           "Order Actions",
+    //           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+    //         ),
+
+    //         const SizedBox(height: 5),
+
+    //         Text(
+    //           "Change the current order status",
+    //           style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+    //         ),
+
+    //         const Divider(height: 25),
+
+    //         if (currentStatus == 'pending') ...[
+    //           _buildStatusTile(
+    //             "Accept & Process Order",
+    //             controller.statusColor,
+    //             () => controller.updateStatus('processing'),
+    //           ),
+
+    //           _buildStatusTile(
+    //             "Cancel Order",
+    //             Colors.red,
+    //             () => controller.updateStatus('cancelled'),
+    //           ),
+    //         ],
+
+    //         if (currentStatus == 'processing') ...[
+    //           _buildStatusTile(
+    //             "Assign / Ship to Courier",
+    //             controller.statusColor,
+    //             () => controller.updateStatus('shipped'),
+    //           ),
+
+    //           _buildStatusTile(
+    //             "Cancel Order",
+    //             Colors.red,
+    //             () => controller.updateStatus('cancelled'),
+    //           ),
+    //         ],
+
+    //         if (currentStatus == 'shipped') ...[
+    //           _buildStatusTile(
+    //             "Mark as Delivered",
+    //             controller.statusColor,
+    //             () => controller.updateStatus('delivered'),
+    //           ),
+    //         ],
+    //       ],
+    //     ),
+    //   ),
+    //   backgroundColor: Colors.transparent,
+    // );
   }
 
   // ========================================================================

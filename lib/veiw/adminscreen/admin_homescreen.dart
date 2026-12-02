@@ -52,7 +52,10 @@ class AdminHome extends StatelessWidget {
         onOrderScroll: controller.onOrderScroll,
         visible: controller.upordown,
         cartCount: controller.overviewData['total_orders'] ?? 0,
-        actionsBuilder: (index) => index == 1 ? [] : [_notificationButton()],
+        actionsBuilder: (index) => index == 1 ? [] : [Padding(
+          padding: const EdgeInsetsDirectional.only(end: 8.0),
+          child: _notificationButton(),
+        )],
       ),
     );
   }

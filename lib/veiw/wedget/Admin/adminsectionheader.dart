@@ -40,6 +40,7 @@ class AdminSectionHeader extends StatelessWidget {
         ),
 
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
               child: Row(
@@ -81,7 +82,6 @@ class AdminSectionHeader extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
             AppChip(label: addButtonText, isSelected: true, onTap: onAdd),
           ],
         ),

@@ -47,7 +47,8 @@ void showFilterSheet(BuildContext context, ItemsController c) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
-    backgroundColor: Colors.transparent,
+    showDragHandle: true,
+    // backgroundColor: Colors.transparent,
     builder: (sheetContext) {
       final p = _Palette.of(sheetContext);
       return DraggableScrollableSheet(
@@ -56,32 +57,26 @@ void showFilterSheet(BuildContext context, ItemsController c) {
         maxChildSize: 0.65,
         expand: false,
         builder: (_, scrollController) {
-          return Container(
-            decoration: BoxDecoration(
-              color: p.bg,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: Column(
-              children: [
-                Expanded(
-                  child: ListView(
-                    controller: scrollController,
-                    padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-                    children: [
-                      _buildSectionTitle("Brands", p),
-                      _buildBrands(p),
-                      const SizedBox(height: 28),
-                      _buildSectionTitle("Price Range", p),
-                      _buildPriceRange(c, p),
-                      const SizedBox(height: 28),
-                      _buildSectionTitle("Sort By", p),
-                      _buildSortOptions(c, context),
-                    ],
-                  ),
+          return Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  controller: scrollController,
+                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+                  children: [
+                    _buildSectionTitle("Brands", p),
+                    _buildBrands(p),
+                    const SizedBox(height: 28),
+                    _buildSectionTitle("Price Range", p),
+                    _buildPriceRange(c, p),
+                    const SizedBox(height: 28),
+                    _buildSectionTitle("Sort By", p),
+                    _buildSortOptions(c, context),
+                  ],
                 ),
-                _buildBottomBar(sheetContext, c, p),
-              ],
-            ),
+              ),
+              _buildBottomBar(sheetContext, c, p),
+            ],
           );
         },
       );
@@ -439,7 +434,6 @@ Widget _buildBottomBar(
 ) {
   return Container(
     decoration: BoxDecoration(
-      color: p.bg,
       border: Border(top: BorderSide(color: p.border)),
     ),
     padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
