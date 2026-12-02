@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hos/controler/usercontroller/checkout&cart/paymentcontroller.dart';
+import 'package:hos/core/conistant/app_colors.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class PaymentWebViewScreen extends StatefulWidget {
@@ -81,14 +82,19 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
 
-    // 👈 استخدام PopScope لمنع رجوع المستخدم بالسحب أو الأزرار أثناء التحقق
+    double sp(double baseSize) => (width * (baseSize / 375)).clamp(
+      baseSize * 0.85,
+      baseSize * 1.3,
+    ); // 👈 استخدام PopScope لمنع رجوع المستخدم بالسحب أو الأزرار أثناء التحقق
     return PopScope(
       canPop: !isCheckingStatus,
       child: Scaffold(
         appBar: AppBar(
           title: const Text(
-            'إتمام الدفع الإلكتروني',
+            'payment geteway',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           centerTitle: true,
@@ -97,10 +103,13 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
           actions: [
             // إخفاء زر الإلغاء تماماً أثناء مرحلة التحقق من الدفع
             if (!isCheckingStatus)
-              IconButton(
+              TextButton.icon(
+                label: const Text(
+                  'إلغاء',
+                  style: TextStyle(color: Colors.redAccent),
+                ),
                 icon: const Icon(Icons.close, color: Colors.redAccent),
-                tooltip: 'إلغاء',
-                onPressed: () => _showCancelDialog(),
+                onPressed: () => _showCancelDialog(sp, width),
               ),
           ],
         ),
@@ -162,7 +171,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
     );
   }
 
-  void _showCancelDialog() {
+  void _showCancelDialog(double Function(double) sp, double w) {
     Get.defaultDialog(
       title: 'تأكيد الإلغاء',
       middleText: 'هل أنت متأكد من رغبتك في إلغاء عملية الدفع؟',
@@ -170,10 +179,37 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
       textCancel: 'تراجع',
       confirmTextColor: Colors.white,
       buttonColor: Colors.redAccent,
-      onConfirm: () {
-        Get.back(); // إغلاق الـ Dialog
-        Get.back(); // إغلاق الـ WebView
-      },
+
+      titleStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: sp(18)),
+      middleTextStyle: TextStyle(fontSize: sp(14)),
+      radius: (w * 0.04).clamp(14.0, 22.0),
+      cancel: TextButton(
+        onPressed: () => Get.back(),
+        child: Text(
+          "continue".tr,
+          style: TextStyle(color: AppColors.mutedText, fontSize: sp(14)),
+        ),
+      ),
+      confirm: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.logout,
+          padding: EdgeInsets.symmetric(
+            horizontal: (w * 0.05).clamp(16.0, 28.0),
+            vertical: (w * 0.02).clamp(8.0, 14.0),
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular((w * 0.03).clamp(10.0, 16.0)),
+          ),
+        ),
+        onPressed: () {
+          Get.back(); // إغلاق الـ Dialog
+          Get.back(); // إغلاق الـ WebView
+        },
+        child: Text(
+          "تراجع",
+          style: TextStyle(color: Colors.white, fontSize: sp(14)),
+        ),
+      ),
     );
   }
 }
