@@ -177,7 +177,19 @@ class _PaymentResultPageState extends State<PaymentResultPage>
                             _paymentCard(isDark),
 
                             const SizedBox(height: 24),
-
+                            Text(
+                              _ok
+                                  ? "Thank you for using HOS payment services. \nplease check your Orders for details."
+                                  : widget.failureReason,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 15,
+                                height: 1.5,
+                                color: isDark
+                                    ? Colors.white60
+                                    : const Color(0xff777B82),
+                              ),
+                            ),
                             if (!_ok) _helpMessage(isDark),
                             if (_ok) const SizedBox(height: 1),
                           ],

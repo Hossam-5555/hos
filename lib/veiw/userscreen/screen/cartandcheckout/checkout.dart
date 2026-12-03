@@ -364,27 +364,38 @@ class Checkout extends StatelessWidget {
               style: TextStyle(fontSize: sp(18), fontWeight: FontWeight.bold),
             ),
             SizedBox(height: h * 0.02),
-            ...c.listaddresdata.map(
-              (addr) => Obx(
-                () => RadioListTile<int>(
-                  value: addr.id ?? 0,
-                  groupValue: c.selectedAddress.value?.id,
-                  activeColor: Colors.green,
-                  title: Text(
-                    addr.phone ?? "",
-                    style: TextStyle(fontSize: sp(14)),
-                  ),
-                  subtitle: Text(
-                    addr.street ?? "",
-                    style: TextStyle(color: Colors.grey, fontSize: sp(12)),
-                  ),
-
-                  onChanged: (val) {
-                    if (val != null) {
-                      c.chooseAddres(addr);
-                      Get.back();
-                    }
-                  },
+            Obx(
+              () => RadioGroup<int>(
+                groupValue: c.selectedAddress.value?.id,
+                onChanged: (val) {
+                  if (val != null) {
+                    final addr = c.listaddresdata.firstWhere(
+                      (address) => address.id == val,
+                    );
+                    c.chooseAddres(addr);
+                    Get.back();
+                  }
+                },
+                child: Column(
+                  children: c.listaddresdata
+                      .map(
+                        (addr) => RadioListTile<int>(
+                          value: addr.id ?? 0,
+                          activeColor: Colors.green,
+                          title: Text(
+                            addr.phone ?? "",
+                            style: TextStyle(fontSize: sp(14)),
+                          ),
+                          subtitle: Text(
+                            addr.street ?? "",
+                            style: TextStyle(
+                              color: Colors.grey,
+                              fontSize: sp(12),
+                            ),
+                          ),
+                        ),
+                      )
+                      .toList(),
                 ),
               ),
             ),

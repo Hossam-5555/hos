@@ -159,7 +159,6 @@ class Checkoutcontroller extends GetxController {
       // تنفيذ الطلب
       var response = await checkoutdata.checkout(data);
       statusrequest = handling(response);
-
       if (statusrequest == Statusrequest.success) {
         if (response['status'] == true) {
           int orderId = response['data']['order_id'];
@@ -202,11 +201,15 @@ class Checkoutcontroller extends GetxController {
           }
 
           Get.find<CartController>().view();
+        } else {
+          showSnackBar(
+            Get.context!,
+            response['message']?.toString() ?? "فشل في إتمام الطلب",
+            Icon(Icons.error, color: Colors.red),
+          );
         }
       }
     } catch (e) {
-      // حماية التطبيق من الانهيار في حال حدث خطأ غير متوقع
-      statusrequest = Statusrequest.serverfailure;
       showSnackBar(
         Get.context!,
         "حدث خطأ غير متوقع",
