@@ -113,7 +113,7 @@ class _OverviewGrid extends StatelessWidget {
     final totalSales = (overview['total_sales'] ?? 0) as num;
     final totalOrders = (overview['total_orders'] ?? 0) as num;
     final avgOrderValue = (overview['avg_order_value'] ?? 0) as num;
-    final refundRate = (overview['refund_rate'] ?? 0) as num;
+    // final refundRate = (overview['refund_rate'] ?? 0) as num;
 
     return GridView.count(
       shrinkWrap: true,

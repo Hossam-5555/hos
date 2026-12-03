@@ -233,7 +233,7 @@ class _PaymentResultPageState extends State<PaymentResultPage>
         color: _accentBg,
         boxShadow: [
           BoxShadow(
-            color: _accent.withOpacity(_ok ? .18 : .15),
+            color: _accent.withAlpha(_ok ? 45 : 38),
             blurRadius: 35,
             spreadRadius: 8,
           ),
@@ -261,12 +261,12 @@ class _PaymentResultPageState extends State<PaymentResultPage>
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
           color: isDark
-              ? Colors.white.withOpacity(.06)
+              ? Colors.white.withAlpha(15)
               : const Color(0xffEDEEF0),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDark ? .12 : .05),
+            color: Colors.black.withAlpha(isDark ? 30 : 12),
             blurRadius: 25,
             offset: const Offset(0, 10),
           ),
@@ -413,7 +413,7 @@ class _PaymentResultPageState extends State<PaymentResultPage>
       padding: const EdgeInsets.symmetric(vertical: 18),
       child: Divider(
         height: 1,
-        color: isDark ? Colors.white.withOpacity(.06) : const Color(0xffECEDEF),
+        color: isDark ? Colors.white.withAlpha(15) : const Color(0xffECEDEF),
       ),
     );
   }
@@ -528,7 +528,7 @@ class _PaymentResultPageState extends State<PaymentResultPage>
           foregroundColor: isDark ? Colors.white : const Color(0xff30343A),
           side: BorderSide(
             color: isDark
-                ? Colors.white.withOpacity(.15)
+                ? Colors.white.withAlpha(38)
                 : const Color(0xffDCDDE0),
           ),
           shape: RoundedRectangleBorder(
