@@ -6,7 +6,7 @@ class Addresdata {
   Addresdata(this.crud);
 
   // ignore: strict_top_level_inference
-  AddAddresdata(
+ Future addaddresdata(
     String name,
     String street,
     String city,
@@ -25,7 +25,7 @@ class Addresdata {
     return response.fold((l) => l, (r) => r);
   }
 
-  updateAddresdata(
+ Future updateAddresdata(
     String name,
     String street,
     String city,
@@ -46,19 +46,19 @@ class Addresdata {
   }
 
   // ignore: strict_top_level_inference
-  viewAddresdata() async {
+  Future viewAddresdata() async {
     var response = await crud.getrequset(LinkApi.addaddres);
     return response.fold((l) => l, (r) => r);
   }
 
   //deletfrom favorite page
-  deleteAddresdata(int addresid) async {
+Future  deleteAddresdata(int addresid) async {
     var response = await crud.postrequset(LinkApi.deleteAddres, {
       "id": addresid,
     });
     return response.fold((l) => l, (r) => r);
   }
-  setdefault(int id) async {
+Future  setdefault(int id) async {
     var response = await crud.postrequset(LinkApi.setdafault,{
       "id":id
     });

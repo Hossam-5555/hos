@@ -14,7 +14,6 @@ class Midelware extends GetMiddleware {
     String? step = myservisec.sharedPreferences.getString("step");
     String? userType = myservisec.sharedPreferences.getString("usertype");
 
-    print("🔹 Step = $step | UserType = $userType | Route = $route");
 
     // ✅ مسجل دخول بالفعل (step == "1") -> يروح للرئيسية حسب نوع المستخدم
     if (step == "1") {

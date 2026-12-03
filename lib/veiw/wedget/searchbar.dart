@@ -53,7 +53,10 @@ class Searchbar extends StatelessWidget {
           onPressed: onPressedIcon,
           child: SvgPicture.asset(
             ressetfeaild ? Imageasset.filter : Imageasset.search,
-            color: isDarkMode ? AppColors.black : AppColors.white,
+            colorFilter: ColorFilter.mode(
+              isDarkMode ? AppColors.black : AppColors.white,
+              BlendMode.srcIn,
+            ),
             height: 20,
             width: 20,
           ),

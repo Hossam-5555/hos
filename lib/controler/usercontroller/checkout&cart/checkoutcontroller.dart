@@ -157,7 +157,7 @@ class Checkoutcontroller extends GetxController {
       };
 
       // تنفيذ الطلب
-      var response = await checkoutdata.Checkout(data);
+      var response = await checkoutdata.checkout(data);
       statusrequest = handling(response);
 
       if (statusrequest == Statusrequest.success) {

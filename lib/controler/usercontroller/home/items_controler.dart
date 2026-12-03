@@ -11,6 +11,7 @@ import 'package:hos/data/model/itemsmodel.dart';
 // import 'package:hos/data/model/brandmodel.dart';
 
 class ItemsController extends SearchMix {
+  @override
   bool get isarabic => myservisec.sharedPreferences.getString("lang") == "ar";
 
   List<CategoriesModel> categories = [];

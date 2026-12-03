@@ -231,7 +231,7 @@ class _FilterSheetState extends State<_FilterSheet> {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: widget.brands.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 18),
+        separatorBuilder: (_, _) => const SizedBox(width: 18),
         itemBuilder: (_, i) {
           final brand = widget.brands[i];
           final selected = _brandIds.contains(brand.id);

@@ -153,7 +153,7 @@ class AddressController extends GetxController {
     statusrequest = Statusrequest.loading;
     update();
 
-    var response = await addresdata.AddAddresdata(
+    var response = await addresdata.addaddresdata(
       nameText,
       cityText,
       street!.text,

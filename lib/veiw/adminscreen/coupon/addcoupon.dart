@@ -63,8 +63,9 @@ class AddCouponPage extends StatelessWidget {
                             validator: (v) {
                               final t = v?.trim() ?? '';
                               if (t.isEmpty) return "Required".tr;
-                              if (t.length < 3)
+                              if (t.length < 3) {
                                 return "At least 3 characters".tr;
+                              }
                               return null;
                             },
                           ),

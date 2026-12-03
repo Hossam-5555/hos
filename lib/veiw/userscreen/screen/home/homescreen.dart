@@ -6,7 +6,7 @@ import 'package:hos/controler/usercontroller/home/homescreen_controller.dart';
 import 'package:hos/controler/usercontroller/notificationcontroller.dart';
 import 'package:hos/core/conistant/imageasset.dart';
 import 'package:hos/core/conistant/routs.dart';
-import 'package:hos/veiw/wedget/Homepage/buttomAppbar.dart';
+import 'package:hos/veiw/wedget/Homepage/buttom_appbar.dart';
 import 'package:hos/veiw/wedget/appbarbackicon.dart';
 import 'package:hos/veiw/wedget/appshell.dart';
 
@@ -87,7 +87,6 @@ class Homescreen extends StatelessWidget {
             backgroundColor: Colors.redAccent,
             child: SvgPicture.asset(
               Imageasset.notification,
-              color: Colors.black,
             ),
           ),
         );

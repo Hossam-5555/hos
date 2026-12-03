@@ -1,6 +1,6 @@
 import 'package:hos/data/services/crud.dart';
 
-handling(response) {
+dynamic handling(dynamic response) {
   if (response is Statusrequest) {
     return response;
   } else {

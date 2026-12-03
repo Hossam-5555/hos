@@ -34,7 +34,6 @@ class CouponModel {
   static int? _i(dynamic v) => v == null ? null : int.tryParse('$v');
   static bool _b(dynamic v) => v == true || v == 1 || v == '1';
 
-  // TODO: عدّل أسماء الـ keys لو الـ API عندك مختلف
   factory CouponModel.fromJson(Map<String, dynamic> json) {
     return CouponModel(
       id: _i(json['id']) ?? 0,

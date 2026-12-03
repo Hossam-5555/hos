@@ -5,7 +5,7 @@ class Homedata {
   Crud crud;
   Homedata(this.crud);
 
-  postdata() async {
+ Future postdata() async {
     var response = await crud.getrequset(
       LinkApi.homepage
     );

@@ -300,7 +300,7 @@ class _ImagesSection extends StatelessWidget {
                     width: 84,
                     height: 84,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) =>
+                    errorBuilder: (_, _, _) =>
                         const Icon(Icons.broken_image_outlined),
                   ),
                 ),

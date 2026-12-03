@@ -7,7 +7,7 @@ class AdmindaTaCaregores {
   Crud crud;
   AdmindaTaCaregores(this.crud);
 
-  addcat(String name, String namear, File file) async {
+ Future addcat(String name, String namear, File file) async {
     var response = await crud.addRequestWithMultipleImages(
       "POST",
       LinkApi.admincategrory,
@@ -17,7 +17,7 @@ class AdmindaTaCaregores {
     return response.fold((l) => l, (r) => r);
   }
 
-  editcat(int catid, String name, String namear, File? file) async {
+  Future editcat(int catid, String name, String namear, File? file) async {
     Either<Statusrequest, Map<dynamic, dynamic>> response;
     if (file == null) {
       response = await crud.putandpacth("${LinkApi.admincategrory}/$catid", {
@@ -35,14 +35,14 @@ class AdmindaTaCaregores {
     return response.fold((l) => l, (r) => r);
   }
 
-  deletecat(int catid) async {
+ Future deletecat(int catid) async {
     var response = await crud.postrequset(LinkApi.admindeletecat, {
       "id": catid,
     });
     return response.fold((l) => l, (r) => r);
   }
 
-  viewcat() async {
+Future  viewcat() async {
     var response = await crud.getrequset(LinkApi.admincategrory);
     return response.fold((l) => l, (r) => r);
   }

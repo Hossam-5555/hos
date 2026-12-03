@@ -25,10 +25,7 @@ class EnglishAbout extends StatelessWidget {
               title: 'About Us',
               child: Text(
                 'ShopWave is a smart and user-friendly e-commerce platform designed to give you a smooth shopping experience through a clean interface, secure checkout, and fast delivery tracking. We are committed to bringing quality products closer to you.',
-                style: TextStyle(
-                  fontSize: 15,
-                  height: 1.6,
-                ),
+                style: TextStyle(fontSize: 15, height: 1.6),
               ),
             ),
             const SizedBox(height: 16),
@@ -65,10 +62,7 @@ class EnglishAbout extends StatelessWidget {
               title: 'Our Mission',
               child: Text(
                 'We aim to make online shopping simple, safe, and enjoyable for everyone, connecting customers with the best products at the best prices.',
-                style: TextStyle(
-                  fontSize: 15,
-                  height: 1.6,
-                ),
+                style: TextStyle(fontSize: 15, height: 1.6),
               ),
             ),
             const SizedBox(height: 16),
@@ -114,17 +108,10 @@ class AboutHeader extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               gradient: const LinearGradient(
-                colors: [AppColors.primary,AppColors.contactStart],
+                colors: [AppColors.primary, AppColors.contactStart],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF6A5AE0).withOpacity(0.35),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
-                ),
-              ],
             ),
             child: const Icon(
               Icons.category_outlined,
@@ -135,18 +122,10 @@ class AboutHeader extends StatelessWidget {
           const SizedBox(height: 14),
           const Text(
             'ShopWave',
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
-          Text(
-            'Version 1.0.0',
-            style: TextStyle(
-              fontSize: 13,
-            ),
-          ),
+          Text('Version 1.0.0', style: TextStyle(fontSize: 13)),
         ],
       ),
     );
@@ -171,17 +150,6 @@ class GlassSection extends StatelessWidget {
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: Colors.white.withOpacity(0.6),
-              width: 1.2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 15,
-                offset: const Offset(0, 8),
-              ),
-            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,18 +186,13 @@ class FeatureItem extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: const Color(0xFF6A5AE0).withOpacity(0.12),
+              color:AppColors.border,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, size: 18, color: const Color(0xFF6A5AE0)),
           ),
           const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(fontSize: 14),
-            ),
-          ),
+          Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
         ],
       ),
     );

@@ -84,7 +84,7 @@ class HomepageController extends GetxController {
         }
       }
     } catch (e) {
-      print(e);
+      statusrequest = Statusrequest.failure;
     }
 
     update();

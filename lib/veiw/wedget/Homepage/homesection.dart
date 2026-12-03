@@ -407,7 +407,7 @@ class SpecialOffersRow extends StatelessWidget {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: items.length,
-            separatorBuilder: (_, __) => const SizedBox(width: gap),
+            separatorBuilder: (_, _) => const SizedBox(width: gap),
             itemBuilder: (_, i) {
               final item = items[i];
               return SizedBox(
@@ -464,7 +464,7 @@ class HomeNewArrivals extends StatelessWidget {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: items.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
             itemBuilder: (_, i) {
               final item = items[i];
               return SizedBox(

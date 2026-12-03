@@ -6,7 +6,7 @@ class Itemsdata {
   Itemsdata(this.crud);
 
   // ✳️ أضفنا {int? page} كـ معامل اختياري في نهاية الدالة
-  postdata(Map<String, dynamic> data, {int? page}) async {
+Future  postdata(Map<String, dynamic> data, {int? page}) async {
     // إذا تم تمرير رقم الصفحة، نقوم بدمجه في الرابط، وإلا يظل الرابط كما هو
     String url = page != null ? "${LinkApi.items}?page=$page" : LinkApi.items;
 

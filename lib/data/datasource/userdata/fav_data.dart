@@ -1,12 +1,12 @@
 import 'package:hos/data/services/crud.dart';
 import 'package:hos/core/conistant/link_api.dart';
 
-class addfavdata {
+class Addfavorite {
   Crud crud;
-  addfavdata(this.crud);
+  Addfavorite(this.crud);
 
 
-  favoritemanger( int itemid) async {
+Future favoritemanger( int itemid) async {
     var response = await crud.postrequset(LinkApi.favoritemanger, {
       "fav_item_id": itemid,
     });

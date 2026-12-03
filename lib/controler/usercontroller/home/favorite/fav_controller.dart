@@ -16,7 +16,7 @@ class FavController extends GetxController {
     update();
   }
 
-  addfavdata favdata = addfavdata(Get.find());
+  Addfavorite favdata = Addfavorite(Get.find());
   Myservisec myservisec = Get.find();
 
   // 🔹 إضافة إلى المفضلة

@@ -13,7 +13,7 @@ class Myfavcontroler extends SearchMix {
   List<FavoriteModel> data = [];
   RxInt get datacount => data.length.obs;
 
-  addfavdata favdata = addfavdata(Get.find());
+  Addfavorite favdata = Addfavorite(Get.find());
   // Myservisec myservisec = Get.find();
 
   int get id => myservisec.sharedPreferences.getInt("id")!;

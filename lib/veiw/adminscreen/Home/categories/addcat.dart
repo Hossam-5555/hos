@@ -131,7 +131,7 @@ class _ImagePicker extends StatelessWidget {
       preview = Image.network(
         c.existingImageUrl!,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => const Icon(Icons.broken_image_outlined),
+        errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined),
       );
     } else {
       preview = Column(

@@ -5,7 +5,7 @@ import 'package:hos/core/conistant/link_api.dart';
 class Checkoutdata {
   Crud crud;
   Checkoutdata(this.crud);
- Future Checkout(Map<String, dynamic> data) async {
+ Future checkout(Map<String, dynamic> data) async {
     var response = await crud.postrequset(LinkApi.order, data);
     return response.fold((l) => l, (r) => r);
   }

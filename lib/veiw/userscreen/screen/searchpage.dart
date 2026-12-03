@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:hos/controler/usercontroller/home/homepage_controller.dart';
+import 'package:hos/core/conistant/app_colors.dart';
 import 'package:hos/data/services/crud.dart';
 import 'package:hos/core/class/handlingdataview.dart';
 import 'package:hos/controler/usercontroller/searchclass.dart';
@@ -32,13 +33,6 @@ class Searchpage extends StatelessWidget {
     final Color textSecondary = isDark
         ? Colors.grey.shade400
         : Colors.grey.shade600;
-    final Color chipBg = isDark
-        ? Colors.white.withOpacity(0.08)
-        : const Color(0xFFF1F0ED);
-    final Color cardBg = isDark
-        ? Colors.white.withOpacity(0.06)
-        : const Color.fromARGB(255, 255, 253, 253);
-
     return Scaffold(
       body: SafeArea(
         child: Align(
@@ -102,8 +96,7 @@ class Searchpage extends StatelessWidget {
                                   hPad: hPad,
                                   textPrimary: textPrimary,
                                   textSecondary: textSecondary,
-                                  chipBg: chipBg,
-                                  cardBg: cardBg,
+                                  chipBg: AppColors.border,
                                   accent: accent,
                                 ),
                         ),
@@ -130,7 +123,7 @@ class _IdleState extends StatelessWidget {
     required this.textPrimary,
     required this.textSecondary,
     required this.chipBg,
-    required this.cardBg,
+    // required this.cardBg,
     required this.accent,
   });
 
@@ -139,7 +132,7 @@ class _IdleState extends StatelessWidget {
   final Color textPrimary;
   final Color textSecondary;
   final Color chipBg;
-  final Color cardBg;
+  // final Color cardBg;
   final Color accent;
 
   @override
@@ -238,10 +231,7 @@ class _IdleState extends StatelessWidget {
             isLoading: isLoading,
             textPrimary: textPrimary,
             accent: accent,
-            cardBg: cardBg,
-            borderColor: context.isDarkMode
-                ? Colors.white.withOpacity(0.08)
-                : Colors.grey.withOpacity(0.15),
+            // cardBg: cardBg,
           ),
         ],
       ),
@@ -381,8 +371,8 @@ class PopularCategoriesSection extends StatelessWidget {
     required this.isLoading,
     required this.textPrimary,
     required this.accent,
-    required this.cardBg,
-    required this.borderColor,
+    // required this.cardBg,
+    // required this.borderColor,
     required this.c,
     required this.brands,
     this.onTap,
@@ -394,8 +384,8 @@ class PopularCategoriesSection extends StatelessWidget {
   final bool isLoading;
   final Color textPrimary;
   final Color accent;
-  final Color cardBg;
-  final Color borderColor;
+  // final Color cardBg;
+  // final Color borderColor;
 
   @override
   Widget build(BuildContext context) {

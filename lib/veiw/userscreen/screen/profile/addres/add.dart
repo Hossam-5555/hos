@@ -592,7 +592,7 @@ class _LocationDetailsSheet extends StatelessWidget {
                       borderSide: BorderSide(color: Colors.grey.shade200),
                     ),
                   ),
-                  value: c.selectedLocationType,
+                  initialValue: c.selectedLocationType,
                   items: c.locationTypes
                       .map(
                         (String type) => DropdownMenuItem<String>(

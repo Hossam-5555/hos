@@ -6,7 +6,7 @@ import 'package:hos/controler/usercontroller/notificationcontroller.dart';
 import 'package:hos/core/conistant/app_dimensions.dart';
 import 'package:hos/core/conistant/imageasset.dart';
 import 'package:hos/core/conistant/routs.dart';
-import 'package:hos/veiw/wedget/Homepage/buttomAppbar.dart';
+import 'package:hos/veiw/wedget/Homepage/buttom_appbar.dart';
 import 'package:hos/veiw/wedget/appbarbackicon.dart';
 import 'package:hos/veiw/wedget/appshell.dart';
 
@@ -52,10 +52,14 @@ class AdminHome extends StatelessWidget {
         onOrderScroll: controller.onOrderScroll,
         visible: controller.upordown,
         cartCount: controller.overviewData['total_orders'] ?? 0,
-        actionsBuilder: (index) => index == 1 ? [] : [Padding(
-          padding: const EdgeInsetsDirectional.only(end: 8.0),
-          child: _notificationButton(),
-        )],
+        actionsBuilder: (index) => index == 1
+            ? []
+            : [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8.0),
+                  child: _notificationButton(),
+                ),
+              ],
       ),
     );
   }
@@ -78,7 +82,10 @@ class AdminHome extends StatelessWidget {
             backgroundColor: Colors.redAccent,
             child: SvgPicture.asset(
               Imageasset.notification,
-              color: Colors.black,
+              colorFilter: const ColorFilter.mode(
+                Colors.black,
+                BlendMode.srcIn,
+              ),
             ),
           ),
         );

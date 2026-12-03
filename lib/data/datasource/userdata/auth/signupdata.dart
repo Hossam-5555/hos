@@ -5,7 +5,7 @@ class Signupdata {
   Crud crud;
   Signupdata(this.crud);
 
-  postdata(String username, String email, String password) async {
+ Future postdata(String username, String email, String password) async {
     var response = await crud.postrequset(LinkApi.signup, {
       "name": username,
       "email": email,

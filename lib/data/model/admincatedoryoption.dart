@@ -20,7 +20,6 @@ class AdminCategoryOption {
     return '';
   }
 
-  // TODO: لو أسماء أعمدة جدول categories عندك مختلفة، ضيفها في القوائم دي.
   // لو الاسم ظهر "#3" بدل اسم القسم يبقى مفتاح الاسم مش موجود هنا.
   factory AdminCategoryOption.fromJson(Map<String, dynamic> json) {
     final id =

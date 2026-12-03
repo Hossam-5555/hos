@@ -4,8 +4,7 @@ import 'package:flutter/material.dart';
 class SmartDescriptionView extends StatelessWidget {
   final String rawText; // النص القادم من قاعدة البيانات
   bool isDark;
-  SmartDescriptionView({Key? key, required this.rawText, required this.isDark})
-    : super(key: key);
+  SmartDescriptionView({super.key, required this.rawText, required this.isDark});
   @override
   Widget build(BuildContext context) {
     // 1. تقسيم النص إلى أسطر وتصفية الأسطر الفارغة تماماً

@@ -118,7 +118,7 @@ Widget _buildBrands(_Palette p) {
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           itemCount: brands.length,
-          separatorBuilder: (_, __) => const SizedBox(width: 18),
+          separatorBuilder: (_, _) => const SizedBox(width: 18),
           itemBuilder: (_, i) {
             final brand = brands[i];
             final name = brand.name ?? '';
@@ -141,8 +141,6 @@ Widget _buildBrands(_Palette p) {
                             color: p.surface,
                             shape: BoxShape.circle,
                           ),
-                          // TODO: استبدل الحرف بصورة البراند:
-                          // ClipOval(child: Image.network(brand.image!, width: 30, height: 30))
                           child: Text(
                             name.isEmpty ? '?' : name[0].toUpperCase(),
                             style: TextStyle(

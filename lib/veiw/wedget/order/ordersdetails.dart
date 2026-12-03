@@ -419,7 +419,7 @@ Widget itemsSection(OrderModel order) {
                     child: CachedNetworkImage(
                       imageUrl: item.image.toString(),
                       fit: BoxFit.contain,
-                      placeholder: (_, __) {
+                      placeholder: (_, _) {
                         return Center(
                           child: SizedBox(
                             width: r.s(18),
@@ -430,7 +430,7 @@ Widget itemsSection(OrderModel order) {
                           ),
                         );
                       },
-                      errorWidget: (_, __, ___) {
+                      errorWidget: (_, _, _) {
                         return const Icon(Icons.image_not_supported_outlined);
                       },
                     ),

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-imageUploadCamera() async {
+Future imageUploadCamera() async {
   final XFile? file = await ImagePicker().pickImage(
     source: ImageSource.camera,
     imageQuality: 90,
@@ -16,7 +16,7 @@ imageUploadCamera() async {
   }
 }
 
-fileUploadGallery() async {
+Future fileUploadGallery() async {
   FilePickerResult? result = await FilePicker.platform.pickFiles(
     type: FileType.custom,
     allowedExtensions:  ["png", "PNG", "jpg", "jpeg", "gif","webp"],
