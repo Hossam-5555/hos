@@ -9,8 +9,8 @@ import 'package:hos/core/conistant/imageasset.dart';
 import 'package:hos/veiw/wedget/Homepage/curved_items_view.dart';
 import 'package:hos/veiw/wedget/Homepage/homesection.dart';
 import 'package:hos/veiw/wedget/Homepage/titles.dart';
-import 'package:hos/veiw/wedget/shared_product_card.dart';
 import 'package:hos/veiw/wedget/bulidfooter.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -29,8 +29,8 @@ class HomePage extends StatelessWidget {
                 final width = constraints.maxWidth;
 
                 // نقاط توقف بسيطة: هاتف صغير / هاتف عادي / تابلت
-                final bool isSmallPhone = width < 360;
-                final bool isTablet = width >= 600;
+                // final bool isSmallPhone = width < 360;
+                // final bool isTablet = width >= 600;
 
                 // مسافات متجاوبة اعتماداً على العرض
                 final double horizontalPadding = (width * 0.035).clamp(
@@ -43,17 +43,17 @@ class HomePage extends StatelessWidget {
                 final double categoryHeight = (width * 0.3).clamp(92.0, 132.0);
 
                 // عدد أعمدة الجريد: 2 للهاتف، 3 للتابلت الصغير، 4 للتابلت الكبير
-                final int gridCrossAxisCount = isTablet
-                    ? (width >= 900 ? 4 : 3)
-                    : 2;
-                final double gridSpacing = isSmallPhone ? 6.0 : 8.0;
+                // final int gridCrossAxisCount = isTablet
+                //     ? (width >= 900 ? 4 : 3)
+                //     : 2;
+                // final double gridSpacing = isSmallPhone ? 6.0 : 8.0;
 
                 // عرض الكارت الفعلي بعد خصم الـ padding والمسافات
-                final double cardWidth =
-                    (width -
-                        (horizontalPadding * 2) -
-                        (gridSpacing * (gridCrossAxisCount - 1))) /
-                    gridCrossAxisCount;
+                // final double cardWidth =
+                //     (width -
+                //         (horizontalPadding * 2) -
+                //         (gridSpacing * (gridCrossAxisCount - 1))) /
+                //     gridCrossAxisCount;
 
                 return HandlingDataView(
                   emptyStyle: EmptyStateStyle.style2,
@@ -108,79 +108,68 @@ class HomePage extends StatelessWidget {
 
                           // ═════════ 3) وصل حديثاً ═════════
                           SizedBox(height: sectionSpacing),
-                          Titles(title: "New Items".tr),
+                          Skeletonizer(
+                            enabled:
+                                controller.statusrequest ==
+                                Statusrequest.loading,
+                            child: Titles(title: "New Items".tr),
+                          ),
                           SizedBox(height: sectionSpacing * 0.6),
-                          HomeNewArrivals(
-                            items: controller.newArival,
-                            isArabic: controller.isarabic,
-                            onTap: (item) {
-                              controller.gotoitemsdetails(item);
-                            },
+                          Skeletonizer(
+                            enabled:
+                                controller.statusrequest ==
+                                Statusrequest.loading,
+                            child: Homesheardcard(
+                              items: controller.newArival,
+                              isArabic: controller.isarabic,
+                              onTap: (item) {
+                                controller.gotoitemsdetails(item);
+                              },
+                            ),
                           ),
 
                           SizedBox(height: sectionSpacing),
 
                           if (HomeMock.offers.isNotEmpty) ...[
-                            Titles(title: "Special Offers".tr),
+                            Skeletonizer(
+                              enabled:
+                                  controller.statusrequest ==
+                                  Statusrequest.loading,
+                              child: Titles(title: "Special Offers".tr),
+                            ),
                             SizedBox(height: sectionSpacing * 0.6),
 
-                            SpecialOffersRow(
-                              items: controller.offerItems,
-                              isArabic: controller.isarabic,
-                              onTap: (item) =>
-                                  controller.gotoitemsdetails(item),
-                              actionBuilder: (item) =>
-                                  AddToCartButton(itemId: item.id!),
+                            Skeletonizer(
+                              enabled:
+                                  controller.statusrequest ==
+                                  Statusrequest.loading,
+                              child: Homesheardcard(
+                                items: controller.offerItems,
+                                isArabic: controller.isarabic,
+                                onTap: (item) {
+                                  controller.gotoitemsdetails(item);
+                                },
+                              ),
                             ),
                             SizedBox(height: sectionSpacing * 0.5),
                           ],
                           SizedBox(height: sectionSpacing * 0.5),
-                          Titles(title: "Most Sale".tr),
+                          Skeletonizer(
+                            enabled:
+                                controller.statusrequest ==
+                                Statusrequest.loading,
+                            child: Titles(title: "Most Sale".tr),
+                          ),
                           SizedBox(height: sectionSpacing * 0.6),
-
-                          SizedBox(
-                            height:
-                                cardWidth *
-                                1.7, // ارتفاع مناسب لأطول كارت (baseHeight * 1.2) مع هامش بسيط
-                            child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              physics: const BouncingScrollPhysics(),
-                              padding: EdgeInsets.symmetric(
-                                vertical: sectionSpacing * 0.2,
-                              ),
-                              itemCount: controller.mostsaleitem.length,
-                              itemBuilder: (context, index) {
-                                final item = controller.mostsaleitem[index];
-
-                                // ارتفاع الكارت نسبي لعرضه الفعلي (بنفس منطقك السابق)
-                                final double baseHeight = cardWidth * 1.55;
-                                final double cardHeight = index.isEven
-                                    ? baseHeight
-                                    : baseHeight * 1.2;
-
-                                return Padding(
-                                  padding: EdgeInsets.only(
-                                    right:
-                                        index <
-                                            controller.mostsaleitem.length - 1
-                                        ? gridSpacing
-                                        : 0,
-                                  ),
-                                  child: SizedBox(
-                                    width: cardWidth,
-                                    child: SharedProductCard(
-                                      isen: controller.isarabic ? false : true,
-                                      items: item,
-                                      onTap: () {
-                                        controller.gotoitemsdetails(item);
-                                      },
-                                      actionButton: AddToCartButton(
-                                        itemId: item.id!,
-                                      ),
-                                      height: cardHeight,
-                                    ),
-                                  ),
-                                );
+                          Skeletonizer(
+                            enabled:
+                                controller.statusrequest ==
+                                Statusrequest.loading,
+                            child: Homesheardcard(
+                              items: controller.mostsaleitem,
+                              isArabic: controller.isarabic,
+                              onTap: (item) {
+                                controller.gotoitemsdetails(item);
                               },
                             ),
                           ),

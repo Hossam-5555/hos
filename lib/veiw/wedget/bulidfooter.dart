@@ -10,12 +10,12 @@ Widget buildFooter() {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppColors.darkBorder,
+              color: AppColors.buttoncolor,
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.copyright,
-              color: AppColors.darkCardSurface,
+              color: AppColors.white,
               size: 22,
             ),
           ),
@@ -24,7 +24,6 @@ Widget buildFooter() {
             "HOS App",
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: AppColors.grey,
               letterSpacing: 1.2,
               fontSize: 13,
             ),

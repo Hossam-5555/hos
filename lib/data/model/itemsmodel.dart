@@ -13,7 +13,7 @@ class ItemsModel {
   int? categoryId;
   String? categoryName;
   String? categoryNameAr;
-  var priceAfterDiscount;
+  dynamic priceAfterDiscount;
   bool? isFavorite;
 
   ItemsModel({

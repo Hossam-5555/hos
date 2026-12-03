@@ -295,7 +295,7 @@ class _BannerCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       image: imageProvider,
-                      fit: BoxFit.contain,
+                      fit: BoxFit.cover,
                     ),
                   ),
                 ),
@@ -372,67 +372,11 @@ class _BannerCard extends StatelessWidget {
 // ═══════════════════════════════════════════════════════════════
 
 /// صف أفقي من منتجات عليها خصم، بنفس كارت المنتج المستخدم في كل التطبيق.
-class SpecialOffersRow extends StatelessWidget {
-  final List<ItemsModel> items;
-  final bool isArabic;
-  final ValueChanged<ItemsModel>? onTap;
-
-  /// الزر في ركن الكارت (مثلاً AddToCartButton(itemId: item.id!))
-  final Widget Function(ItemsModel item)? actionBuilder;
-
-  const SpecialOffersRow({
-    super.key,
-    required this.items,
-    this.isArabic = false,
-    this.onTap,
-    this.actionBuilder,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    if (items.isEmpty) return const SizedBox.shrink();
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const double gap = 10;
-        // نفس مقاس كارت الجريد: نص العرض تقريباً، بحدود للموبايل والتابلت
-        final double cardWidth = ((constraints.maxWidth - gap) / 2).clamp(
-          150.0,
-          220.0,
-        );
-        final double cardHeight = cardWidth * 1.55;
-
-        return SizedBox(
-          height: cardHeight,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: items.length,
-            separatorBuilder: (_, _) => const SizedBox(width: gap),
-            itemBuilder: (_, i) {
-              final item = items[i];
-              return SizedBox(
-                width: cardWidth,
-                child: SharedProductCard(
-                  isen: !isArabic,
-                  items: item,
-                  height: cardHeight,
-                  onTap: onTap == null ? null : () => onTap!(item),
-                  actionButton:
-                      actionBuilder?.call(item) ?? const SizedBox.shrink(),
-                ),
-              );
-            },
-          ),
-        );
-      },
-    );
-  }
-}
 // ═══════════════════════════════════════════════════════════════
 //  3) وصل حديثاً
 // ═══════════════════════════════════════════════════════════════
 
-class HomeNewArrivals extends StatelessWidget {
+class Homesheardcard extends StatelessWidget {
   final List<ItemsModel> items;
   final bool isArabic;
   final ValueChanged<ItemsModel>? onTap;
@@ -440,7 +384,7 @@ class HomeNewArrivals extends StatelessWidget {
   /// اختياري: زر يظهر في ركن الكارت (مثلاً AddToCartButton)
   final Widget Function(ItemsModel item)? actionBuilder;
 
-  const HomeNewArrivals({
+  const Homesheardcard({
     super.key,
     required this.items,
     this.isArabic = false,
