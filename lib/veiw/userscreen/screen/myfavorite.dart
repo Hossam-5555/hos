@@ -84,6 +84,7 @@ class Myfavorite extends StatelessWidget {
                           controller.gotoitemsdatails(items.item!);
                         },
                         actionButton: Homescrenaction(
+                          tooltip: 'Remove from favorites'.tr,
                           backgroundColor: Colors.black,
                           onPressed: () {
                             controller.deletefromfavpage(items.item!.id!);

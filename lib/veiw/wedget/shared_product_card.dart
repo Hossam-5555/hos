@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:hos/core/conistant/app_colors.dart';
@@ -29,11 +27,9 @@ class SharedProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isdark = theme.brightness == Brightness.dark;
-    // ألوان الكارت الأساسية بتتغير حسب الوضع (ليلي / نهاري)
-
-    final Color chipBackground = AppColors.black.withAlpha(100);
-    final Color chipBorder = AppColors.white.withAlpha(150);
+    // A translucent solid overlay avoids blurring every visible product card.
+    final Color chipBackground = const Color(0xD916171B);
+    final Color chipBorder = AppColors.white.withAlpha(120);
     final Color chipTextColor = AppColors.white;
 
     // ───── الخصم: السعر الأصلي + النسبة → السعر بعد الخصم ─────
@@ -44,105 +40,110 @@ class SharedProductCard extends StatelessWidget {
         ? price - (price * discount / 100)
         : price;
 
-    return GestureDetector(
-      onTap: onTap,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          // نستخدم عرض الكارت الفعلي (مش عرض الشاشة كله) عشان الأبعاد
-          // تتظبط صح مهما كان عدد أعمدة الجريد (2 هاتف / 3-4 تابلت)
-          final double cardWidth = constraints.maxWidth.isFinite
-              ? constraints.maxWidth
-              : 180.0;
+    return Semantics(
+      label: isen ? (items.itemsName ?? '') : (items.itemsNameAr ?? ''),
+      button: onTap != null,
+      child: GestureDetector(
+        onTap: onTap,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // نستخدم عرض الكارت الفعلي (مش عرض الشاشة كله) عشان الأبعاد
+            // تتظبط صح مهما كان عدد أعمدة الجريد (2 هاتف / 3-4 تابلت)
+            final double cardWidth = constraints.maxWidth.isFinite
+                ? constraints.maxWidth
+                : 180.0;
 
-          final double imagePadding = (cardWidth * 0.07).clamp(8.0, 16.0);
+            final double imagePadding = (cardWidth * 0.07).clamp(8.0, 16.0);
 
-          final double titleChipMaxWidth = (cardWidth * 0.9).clamp(
-            110.0,
-            240.0,
-          );
-          final double titleFontSize = (cardWidth * 0.062).clamp(
-            AppDimensions.fontBodySmall,
-            AppDimensions.fontBodyMedium,
-          );
+            final double titleChipMaxWidth = (cardWidth * 0.9).clamp(
+              110.0,
+              240.0,
+            );
+            final double titleFontSize = (cardWidth * 0.062).clamp(
+              AppDimensions.fontBodySmall,
+              AppDimensions.fontBodyMedium,
+            );
 
-          final double ratingBadgeWidth = (cardWidth * 0.27).clamp(42.0, 56.0);
-          final double ratingBadgeHeight = (ratingBadgeWidth * 0.6).clamp(
-            24.0,
-            30.0,
-          );
-          final double ratingFontSize = (cardWidth * 0.045).clamp(
-            AppDimensions.fontBodySmall,
-            13.0,
-          );
-          final double ratingIconSize = (cardWidth * 0.05).clamp(12.0, 16.0);
+            final double bottomBarWidth = (cardWidth * 0.9).clamp(140.0, 230.0);
+            final double bottomBarHeight = (height * 0.16).clamp(40.0, 54.0);
 
-          final double bottomBarWidth = (cardWidth * 0.9).clamp(140.0, 230.0);
-          final double bottomBarHeight = (height * 0.16).clamp(40.0, 54.0);
+            // حجم نص الشارة والسعر القديم نسبي لعرض الكارت
+            final double oldPriceFontSize = (cardWidth * 0.05).clamp(
+              10.0,
+              12.0,
+            );
 
-          // حجم نص الشارة والسعر القديم نسبي لعرض الكارت
-          final double oldPriceFontSize = (cardWidth * 0.05).clamp(10.0, 12.0);
-
-          return Container(
-            padding: const EdgeInsets.all(5),
-            height: height,
-            decoration: BoxDecoration(
-              color: isdark ? AppColors.buttoncolor : AppColors.white,
-              borderRadius: const BorderRadius.all(Radius.circular(25)),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                /// 1. الصورة
-                Expanded(
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.all(imagePadding),
-                          child: CachedNetworkImage(
-                            imageUrl: items.itemsImage!,
-                            imageBuilder: (context, imageProvider) => Container(
-                              decoration: BoxDecoration(
-                                image: DecorationImage(
-                                  image: imageProvider,
-                                  fit: BoxFit.contain,
+            return Container(
+              padding: const EdgeInsets.all(5),
+              height: height,
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surface,
+                borderRadius: const BorderRadius.all(Radius.circular(25)),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  /// 1. الصورة
+                  Expanded(
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(imagePadding),
+                            child: CachedNetworkImage(
+                              imageUrl: items.itemsImage!,
+                              memCacheWidth:
+                                  (cardWidth *
+                                          MediaQuery.devicePixelRatioOf(
+                                            context,
+                                          ))
+                                      .round(),
+                              memCacheHeight:
+                                  (height *
+                                          MediaQuery.devicePixelRatioOf(
+                                            context,
+                                          ))
+                                      .round(),
+                              imageBuilder: (context, imageProvider) =>
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      image: DecorationImage(
+                                        image: imageProvider,
+                                        fit: BoxFit.contain,
+                                      ),
+                                    ),
+                                  ),
+                              placeholder: (context, url) => Center(
+                                child: SizedBox(
+                                  width: 22,
+                                  height: 22,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: theme.colorScheme.primary,
+                                  ),
                                 ),
                               ),
-                            ),
-                            placeholder: (context, url) => Center(
-                              child: SizedBox(
-                                width: 22,
-                                height: 22,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: theme.colorScheme.primary,
+                              errorWidget: (context, url, error) => Icon(
+                                Icons.broken_image_outlined,
+                                color: theme.colorScheme.onSurface.withAlpha(
+                                  102,
                                 ),
                               ),
-                            ),
-                            errorWidget: (context, url, error) => Icon(
-                              Icons.broken_image_outlined,
-                              color: theme.colorScheme.onSurface.withAlpha(102),
                             ),
                           ),
-                        ),
 
-                        /// شارة الاسم + التقييم أعلى الصورة
-                        Positioned(
-                          top: AppDimensions.sm,
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              maxWidth: titleChipMaxWidth,
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(20),
-                              child: BackdropFilter(
-                                filter: ImageFilter.blur(
-                                  sigmaX: 10,
-                                  sigmaY: 10,
-                                ),
+                          /// شارة الاسم + التقييم أعلى الصورة
+                          Positioned(
+                            top: AppDimensions.sm,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: titleChipMaxWidth,
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(20),
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 5,
@@ -171,81 +172,43 @@ class SharedProductCard extends StatelessWidget {
                                           ),
                                         ),
                                       ),
-                                      const SizedBox(width: 6),
-                                      Container(
-                                        width: ratingBadgeWidth,
-                                        height: ratingBadgeHeight,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            20,
-                                          ),
-                                          color: AppColors.white.withAlpha(46),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                              Icons.star_purple500_outlined,
-                                              size: ratingIconSize,
-                                              color: AppColors.warning,
-                                            ),
-                                            const SizedBox(width: 3),
-                                            Text(
-                                              "5.5",
-                                              style: TextStyle(
-                                                fontSize: ratingFontSize,
-                                                fontWeight: FontWeight.w500,
-                                                color: chipTextColor,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
                                     ],
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
 
-                        /// شارة الخصم + شريط السعر وزرار الإجراء أسفل الصورة
-                        Positioned(
-                          bottom: 10,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (hasDiscount) ...[
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 3,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: theme.colorScheme.error,
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Text(
-                                    '-$discount%',
-                                    style: TextStyle(
-                                      color: theme.colorScheme.onError,
-                                      fontSize: ratingFontSize,
-                                      fontWeight: FontWeight.w800,
+                          /// شارة الخصم + شريط السعر وزرار الإجراء أسفل الصورة
+                          Positioned(
+                            bottom: 10,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (hasDiscount) ...[
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 3,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: theme.colorScheme.error,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Text(
+                                      '-$discount%',
+                                      style: TextStyle(
+                                        color: theme.colorScheme.onError,
+                                        fontSize: AppDimensions.fontBodySmall,
+                                        fontWeight: FontWeight.w800,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                const SizedBox(height: 6),
-                              ],
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(40),
-                                child: BackdropFilter(
-                                  filter: ImageFilter.blur(
-                                    sigmaX: 10,
-                                    sigmaY: 10,
-                                  ),
+                                  const SizedBox(height: 6),
+                                ],
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(40),
                                   child: Container(
                                     width: bottomBarWidth,
                                     height: bottomBarHeight,
@@ -304,18 +267,18 @@ class SharedProductCard extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          );
-        },
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

@@ -348,16 +348,18 @@ class _Thumb extends StatelessWidget {
             PositionedDirectional(
               top: -6,
               end: -6,
-              child: GestureDetector(
-                onTap: onRemove,
-                child: Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: const BoxDecoration(
-                    color: Colors.redAccent,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.close, size: 14, color: Colors.white),
+              child: IconButton(
+                tooltip: 'Remove image'.tr,
+                onPressed: onRemove,
+                constraints: const BoxConstraints.tightFor(
+                  width: 48,
+                  height: 48,
                 ),
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.redAccent,
+                  foregroundColor: Colors.white,
+                ),
+                icon: const Icon(Icons.close, size: 14),
               ),
             ),
           if (isMain)

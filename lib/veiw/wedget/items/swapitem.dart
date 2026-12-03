@@ -147,16 +147,30 @@ class _NativeSwipeCardsState extends State<NativeSwipeCards>
           ),
         ],
       ),
-      child: CachedNetworkImage(
-        imageUrl: imageUrl,
-        imageBuilder: (context, imageProvider) => Container(
-          decoration: BoxDecoration(
-            image: DecorationImage(image: imageProvider, fit: BoxFit.contain),
-          ),
-        ),
-        placeholder: (context, url) =>
-            const Center(child: CircularProgressIndicator()),
-        errorWidget: (context, url, error) => const Icon(Icons.error),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final dpr = MediaQuery.devicePixelRatioOf(context);
+          return CachedNetworkImage(
+            imageUrl: imageUrl,
+            memCacheWidth: constraints.maxWidth.isFinite
+                ? (constraints.maxWidth * dpr).round()
+                : null,
+            memCacheHeight: constraints.maxHeight.isFinite
+                ? (constraints.maxHeight * dpr).round()
+                : null,
+            imageBuilder: (context, imageProvider) => Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: imageProvider,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+            placeholder: (context, url) =>
+                const Center(child: CircularProgressIndicator()),
+            errorWidget: (context, url, error) => const Icon(Icons.error),
+          );
+        },
       ),
     );
   }

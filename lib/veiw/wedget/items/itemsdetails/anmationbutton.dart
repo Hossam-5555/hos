@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class FavoriteButton extends StatefulWidget {
@@ -40,28 +39,35 @@ class _FavoriteButtonState extends State<FavoriteButton>
 
   @override
   Widget build(BuildContext context) {
-
-    return GestureDetector(
-      onTap: () {
-        _controller.forward(from: 0);
-        widget.onTap();
-      },
-      child: ClipPath(
-        clipper: ShapeBorderClipper(shape: const CircleBorder()),
-        child: Container(
-          height: 50,
-          width: 50,
-          margin: EdgeInsets.symmetric(horizontal: 2),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-              color: Color(0xFFE0E3E8),
-          ),
-          child: ScaleTransition(
-            scale: _scale,
-            child: Icon(
-              widget.isFav ? Icons.favorite : Icons.favorite_border_rounded,
-              color: widget.isFav ? Colors.redAccent : Colors.black,
-              size: 20,
+    final tooltip = widget.isFav ? 'Remove from favorites' : 'Add to favorites';
+    return Semantics(
+      label: tooltip,
+      button: true,
+      child: Tooltip(
+        message: tooltip,
+        child: GestureDetector(
+          onTap: () {
+            _controller.forward(from: 0);
+            widget.onTap();
+          },
+          child: ClipPath(
+            clipper: ShapeBorderClipper(shape: const CircleBorder()),
+            child: Container(
+              height: 50,
+              width: 50,
+              margin: EdgeInsets.symmetric(horizontal: 2),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFFE0E3E8),
+              ),
+              child: ScaleTransition(
+                scale: _scale,
+                child: Icon(
+                  widget.isFav ? Icons.favorite : Icons.favorite_border_rounded,
+                  color: widget.isFav ? Colors.redAccent : Colors.black,
+                  size: 20,
+                ),
+              ),
             ),
           ),
         ),

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hos/data/services/crud.dart';
@@ -20,7 +19,6 @@ class HomepageController extends GetxController {
   List<ItemsModel> newArival = [];
   List<CategoriesModel> categories = [];
   List<HomeBanner> banners = [];
-  List<OfferItem> offers = []; // للعرض
   List<ItemsModel> offerItems = [];
   Statusrequest statusrequest = Statusrequest.none;
   bool get isarabic => myservisec.sharedPreferences.getString("lang") == "ar";
@@ -29,7 +27,7 @@ class HomepageController extends GetxController {
 
   Future<void> getdata() async {
     statusrequest = Statusrequest.loading;
-    update();
+    update(['home_data']);
 
     try {
       var response = await homedata.postdata();
@@ -75,9 +73,6 @@ class HomepageController extends GetxController {
               : [];
 
           final rawOffers = (response['data']['offers'] as List?) ?? [];
-          offers = rawOffers
-              .map((e) => OfferItem.fromJson(Map<String, dynamic>.from(e)))
-              .toList();
           offerItems = rawOffers.map((e) => ItemsModel.fromJson(e)).toList();
         } else {
           // statusrequest = Statusrequest.failure;
@@ -87,7 +82,7 @@ class HomepageController extends GetxController {
       statusrequest = Statusrequest.failure;
     }
 
-    update();
+    update(['home_data']);
   }
 
   void gotoitems(List categories, int selecteditem, String catid) {
@@ -99,7 +94,6 @@ class HomepageController extends GetxController {
         "catid": catid,
       },
     );
-    update();
   }
 
   /// يفتح صفحة "Items" وتعرض كل عناصر قسم معيّن (مثلاً "New Items" أو "Most Sale")
@@ -127,29 +121,12 @@ class HomepageController extends GetxController {
   //==================================================cart
 
   int i = 0; // متغير لتغيير cross Axis gridview  العرض الحالي
-  int currentIndex = 0;
-  Timer? timer;
-
-  void startTimer() {
-    timer?.cancel();
-    timer = Timer.periodic(const Duration(seconds: 20), (timer) {
-      currentIndex = (currentIndex + 1) % offers.length;
-      // print("Hossam");
-      update();
-    });
-  }
-
-  void stopTimer() {
-    timer?.cancel();
-  }
-
   // داخل HomepageController
   PageController? pageController;
 
   //=======================================================cart
   @override
   void onInit() {
-    startTimer();
     pageController = PageController(
       initialPage: 0,
       viewportFraction:
@@ -166,8 +143,6 @@ class HomepageController extends GetxController {
     // هذا يضمن أن الواجهة (CurvedItemsView) ستدخل في شرط الحماية if (controller.pageController == null)
     pageController?.dispose();
     pageController = null;
-    timer?.cancel();
-
     super.onClose();
   }
 }

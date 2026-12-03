@@ -70,6 +70,7 @@ class AdminHome extends StatelessWidget {
         final hasUnread = nc.notificationcount.value;
         return Homescrenaction(
           herotag: "notification",
+          tooltip: 'Notifications'.tr,
           onPressed: () => Get.toNamed(Approute.notificationPage),
           child: Badge(
             isLabelVisible: hasUnread > 0,

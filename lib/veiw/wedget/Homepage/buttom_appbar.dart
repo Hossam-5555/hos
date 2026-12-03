@@ -70,41 +70,46 @@ class CustomBottomNavBar extends StatelessWidget {
                   final item = items[index];
 
                   return Expanded(
-                    child: GestureDetector(
-                      onTap: () => onTap(index),
-                      child: AnimatedContainer(
-                        // margin: const EdgeInsets.symmetric(horizontal: 5),
-                        duration: const Duration(milliseconds: 100),
-                        decoration: BoxDecoration(
-                          color: isSelected ? AppColors.buttoncolor : null,
-                          borderRadius: BorderRadius.circular(40),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            // ── الأيقونة ──
-                            Badge(
-                              isLabelVisible: index == 2,
-                              label: Text("$cartcount"),
-                              child: _buildIcon(item, isSelected, isDark),
-                            ),
-                            const SizedBox(height: 2),
-                            // ── النص ──
-                            Text(
-                              item.label,
-                              style: TextStyle(
-                                fontSize: isSelected ? 12 : 10,
-                                fontWeight: isSelected
-                                    ? FontWeight.bold
-                                    : FontWeight.w200,
-                                color: isSelected
-                                    ? Colors.white
-                                    : isDark
-                                    ? Colors.grey.shade400
-                                    : Colors.black,
+                    child: Semantics(
+                      label: item.label,
+                      button: true,
+                      selected: isSelected,
+                      child: GestureDetector(
+                        onTap: () => onTap(index),
+                        child: AnimatedContainer(
+                          // margin: const EdgeInsets.symmetric(horizontal: 5),
+                          duration: const Duration(milliseconds: 100),
+                          decoration: BoxDecoration(
+                            color: isSelected ? AppColors.buttoncolor : null,
+                            borderRadius: BorderRadius.circular(40),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              // ── الأيقونة ──
+                              Badge(
+                                isLabelVisible: index == 2,
+                                label: Text("$cartcount"),
+                                child: _buildIcon(item, isSelected, isDark),
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 2),
+                              // ── النص ──
+                              Text(
+                                item.label,
+                                style: TextStyle(
+                                  fontSize: isSelected ? 12 : 10,
+                                  fontWeight: isSelected
+                                      ? FontWeight.bold
+                                      : FontWeight.w200,
+                                  color: isSelected
+                                      ? Colors.white
+                                      : isDark
+                                      ? Colors.grey.shade400
+                                      : Colors.black,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

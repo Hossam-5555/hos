@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
-import 'package:hos/controler/usercontroller/home/homepage_controller.dart';
 import 'package:hos/controler/usercontroller/searchclass.dart';
 import 'package:hos/core/conistant/imageasset.dart';
-import 'package:hos/core/conistant/routs.dart';
 import 'package:hos/veiw/userscreen/screen/cartandcheckout/cart.dart';
 import 'package:hos/veiw/userscreen/screen/home/home_page.dart';
 import 'package:hos/veiw/userscreen/screen/profile/profile.dart';
@@ -19,18 +17,13 @@ class Homescreencontroller extends SearchMix {
     update();
   }
 
-   String get userName => myservisec.sharedPreferences.getString("usersname") ?? "User Name";
-    String get email => myservisec.sharedPreferences.getString("email") ?? "user@email.com";
+  String get userName =>
+      myservisec.sharedPreferences.getString("usersname") ?? "User Name";
+  String get email =>
+      myservisec.sharedPreferences.getString("email") ?? "user@email.com";
   void changpage(int i) {
     pageControllers.jumpToPage(i);
     Currentpage = i;
-
-    // 👇 تحكم في تايمر الهوم
-    if (i == 0 && Get.currentRoute != Approute.Homepage) {
-      Get.find<HomepageController>().startTimer();
-    } else {
-      Get.find<HomepageController>().stopTimer();
-    }
 
     update();
   }
@@ -43,7 +36,7 @@ class Homescreencontroller extends SearchMix {
     y.value += details.delta.dy;
   }
 
-bool upordown = true;
+  bool upordown = true;
 
   /// دالة تحديث الرؤية بناءً على اتجاه السكرول
   void onScrollNotification(ScrollDirection direction) {
@@ -58,22 +51,21 @@ bool upordown = true;
 
   double orderSummaryOffset = 0.0;
 
-void onOrderScroll(double offset) {
-  orderSummaryOffset = offset.clamp(0.0, 150.0);
-  update();
-}
+  void onOrderScroll(double offset) {
+    orderSummaryOffset = offset.clamp(0.0, 150.0);
+    update();
+  }
 
   @override
   void onClose() {
- 
     pageControllers.dispose();
   }
 
-  List get appbartitle=> [
+  List get appbartitle => [
     ['Home'.tr, Imageasset.homesvg],
     ['Search'.tr, Imageasset.search],
     ['Cart'.tr, Imageasset.cart],
-    ['Profile'.tr,Imageasset.profile],
+    ['Profile'.tr, Imageasset.profile],
   ];
   final List<Widget> pages = [
     HomePage(),

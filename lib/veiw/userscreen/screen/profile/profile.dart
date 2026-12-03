@@ -569,67 +569,71 @@ Widget orderCard(
   final isDarkMode = Theme.of(context).brightness == Brightness.dark;
   final cardRadius = (width * 0.12).clamp(18.0, 28.0);
 
-  return GestureDetector(
-    onTap: onTap,
-    child: Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        color: isDarkMode ? Color(0xFF242527) : Color(0xFFF5F5F5),
+  return Semantics(
+    label: title.tr,
+    button: true,
+    child: GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          color: isDarkMode ? Color(0xFF242527) : Color(0xFFF5F5F5),
 
-        borderRadius: BorderRadius.circular(cardRadius),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(cardRadius),
-        child: Column(
-          children: [
-            // =========================
-            // صورة البطاقة
-            // =========================
-            Expanded(
-              flex: 6,
-              child: SizedBox(
-                width: double.infinity,
-                child: Image.asset(image, fit: BoxFit.cover),
-              ),
-            ),
-
-            // =========================
-            // عنوان البطاقة
-            // =========================
-            Expanded(
-              flex: 3,
-              child: Container(
-                width: double.infinity,
-                padding: EdgeInsets.symmetric(
-                  horizontal: (width * 0.06).clamp(8.0, 16.0),
-                  vertical: (height * 0.04).clamp(6.0, 12.0),
-                ),
-                decoration: BoxDecoration(
-                  color: isDarkMode
-                      ? AppColors.darkCardSurface
-                      : AppColors.lightCardSurface,
-                  borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(cardRadius),
-                    bottomRight: Radius.circular(cardRadius),
-                  ),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: sp(14.5),
-                    height: 1.2,
-                    fontWeight: FontWeight.w700,
-                    color: isDarkMode ? Colors.white : Colors.black87,
-                  ),
+          borderRadius: BorderRadius.circular(cardRadius),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(cardRadius),
+          child: Column(
+            children: [
+              // =========================
+              // صورة البطاقة
+              // =========================
+              Expanded(
+                flex: 6,
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Image.asset(image, fit: BoxFit.cover),
                 ),
               ),
-            ),
-          ],
+
+              // =========================
+              // عنوان البطاقة
+              // =========================
+              Expanded(
+                flex: 3,
+                child: Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: (width * 0.06).clamp(8.0, 16.0),
+                    vertical: (height * 0.04).clamp(6.0, 12.0),
+                  ),
+                  decoration: BoxDecoration(
+                    color: isDarkMode
+                        ? AppColors.darkCardSurface
+                        : AppColors.lightCardSurface,
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(cardRadius),
+                      bottomRight: Radius.circular(cardRadius),
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: sp(14.5),
+                      height: 1.2,
+                      fontWeight: FontWeight.w700,
+                      color: isDarkMode ? Colors.white : Colors.black87,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     ),

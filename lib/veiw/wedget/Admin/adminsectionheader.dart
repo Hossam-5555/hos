@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:hos/veiw/wedget/appbarbackicon.dart';
 import 'package:hos/veiw/wedget/items/itemslist.dart';
 
@@ -49,6 +50,7 @@ class AdminSectionHeader extends StatelessWidget {
                 children: [
                   Homescrenaction(
                     herotag: "Admincat",
+                    tooltip: 'Categories'.tr,
                     child: Icon(Icons.category_outlined, color: Colors.black),
                   ),
                   SizedBox(width: isCompact ? 7 : 10),

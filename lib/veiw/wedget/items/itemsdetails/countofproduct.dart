@@ -20,9 +20,10 @@ class Countofproduct extends GetView<Itemdetailscontroller> {
         children: [
           IconButton(
             onPressed: () => controller.remove(),
+            tooltip: 'Decrease quantity'.tr,
             iconSize: 20,
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 35, minHeight: 35),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             style: IconButton.styleFrom(
               backgroundColor: Colors.white, // اللون اللي أنت عايزه
               shape: const CircleBorder(),
@@ -40,9 +41,10 @@ class Countofproduct extends GetView<Itemdetailscontroller> {
           ),
           IconButton(
             onPressed: () => controller.add(),
+            tooltip: 'Increase quantity'.tr,
             iconSize: 20,
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 35, minHeight: 35),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             style: IconButton.styleFrom(
               backgroundColor: Colors.black, // اللون اللي أنت عايزه
               shape: const CircleBorder(),

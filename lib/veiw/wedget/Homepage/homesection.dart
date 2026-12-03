@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:hos/core/conistant/app_colors.dart';
 import 'package:hos/data/model/itemsmodel.dart';
 import 'package:hos/veiw/userscreen/screen/home/home_page.dart';
 import 'package:hos/veiw/wedget/shared_product_card.dart';
@@ -223,6 +222,13 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
                     child: _BannerCard(
                       banner: banner,
                       isArabic: widget.isArabic,
+                      imageCacheWidth:
+                          (constraints.maxWidth *
+                                  MediaQuery.devicePixelRatioOf(context))
+                              .round(),
+                      imageCacheHeight:
+                          (height * MediaQuery.devicePixelRatioOf(context))
+                              .round(),
                       onTap: widget.onTap == null
                           ? null
                           : () => widget.onTap!(banner),
@@ -262,9 +268,17 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
 class _BannerCard extends StatelessWidget {
   final HomeBanner banner;
   final bool isArabic;
+  final int imageCacheWidth;
+  final int imageCacheHeight;
   final VoidCallback? onTap;
 
-  const _BannerCard({required this.banner, required this.isArabic, this.onTap});
+  const _BannerCard({
+    required this.banner,
+    required this.isArabic,
+    required this.imageCacheWidth,
+    required this.imageCacheHeight,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -272,95 +286,101 @@ class _BannerCard extends StatelessWidget {
     final subtitle = isArabic ? banner.subtitleAr : banner.subtitle;
     final hasText = title.isNotEmpty || subtitle.isNotEmpty;
 
-    return GestureDetector(
-      onTap: onTap,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: banner.colors,
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
-            ),
-            if (banner.imageUrl != null && banner.imageUrl!.isNotEmpty)
-              CachedNetworkImage(
-                imageUrl: banner.imageUrl!,
-                imageBuilder: (context, imageProvider) => Container(
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: imageProvider,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                placeholder: (context, url) => Center(
-                  child: SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: AppColors.black,
-                    ),
-                  ),
-                ),
-                errorWidget: (context, url, error) =>
-                    Icon(Icons.broken_image_outlined),
-              ),
-            // لو البانر صورة فقط من غير نص، منعتّمش الصورة
-            if (hasText) ...[
-              const DecoratedBox(
+    return Semantics(
+      label: [title, subtitle].where((text) => text.isNotEmpty).join('. '),
+      button: onTap != null,
+      child: GestureDetector(
+        onTap: onTap,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.topCenter,
-                    colors: [Color(0x99000000), Color(0x00000000)],
+                    colors: banner.colors,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(18),
-                child: Align(
-                  alignment: AlignmentDirectional.bottomStart,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (title.isNotEmpty)
-                        Text(
-                          title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                            height: 1.2,
+              if (banner.imageUrl != null && banner.imageUrl!.isNotEmpty)
+                CachedNetworkImage(
+                  imageUrl: banner.imageUrl!,
+                  memCacheWidth: imageCacheWidth,
+                  memCacheHeight: imageCacheHeight,
+                  imageBuilder: (context, imageProvider) => Container(
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  placeholder: (context, url) => Center(
+                    child: SizedBox(
+                      width: 22,
+                      height: 22,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) =>
+                      Icon(Icons.broken_image_outlined),
+                ),
+              // لو البانر صورة فقط من غير نص، منعتّمش الصورة
+              if (hasText) ...[
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.bottomCenter,
+                      end: Alignment.topCenter,
+                      colors: [Color(0x99000000), Color(0x00000000)],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Align(
+                    alignment: AlignmentDirectional.bottomStart,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (title.isNotEmpty)
+                          Text(
+                            title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              height: 1.2,
+                            ),
                           ),
-                        ),
-                      if (subtitle.isNotEmpty) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          subtitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 13,
+                        if (subtitle.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 13,
+                            ),
                           ),
-                        ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

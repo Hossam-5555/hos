@@ -58,6 +58,12 @@ Widget buildCartItemCard(
                     borderRadius: BorderRadius.circular(20),
                     child: CachedNetworkImage(
                       imageUrl: currentCart.itemimage ?? '',
+                      memCacheWidth:
+                          (imageSize * MediaQuery.devicePixelRatioOf(context))
+                              .round(),
+                      memCacheHeight:
+                          (imageHeight * MediaQuery.devicePixelRatioOf(context))
+                              .round(),
                       fit: BoxFit.contain,
                       placeholder: (context, url) => const Center(
                         child: SizedBox(
@@ -174,7 +180,7 @@ class _QuantityControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final buttonSize = compact ? 27.0 : 30.0;
+    const buttonSize = 48.0;
     final iconSize = compact ? 16.0 : 19.0;
 
     return Container(
@@ -243,6 +249,9 @@ class _QuantityButton extends StatelessWidget {
       height: size,
       child: IconButton(
         onPressed: onPressed,
+        tooltip: icon == Icons.add_rounded
+            ? 'Increase quantity'.tr
+            : 'Decrease quantity'.tr,
         padding: EdgeInsets.zero,
         constraints: BoxConstraints.tightFor(width: size, height: size),
         style: IconButton.styleFrom(

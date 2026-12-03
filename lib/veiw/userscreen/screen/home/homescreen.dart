@@ -75,6 +75,7 @@ class Homescreen extends StatelessWidget {
         final hasUnread = nc.notificationcount.value;
         return Homescrenaction(
           herotag: "notification",
+          tooltip: 'Notifications'.tr,
           onPressed: () => Get.toNamed(Approute.notificationPage),
           child: Badge(
             isLabelVisible: hasUnread > 0,
@@ -85,9 +86,7 @@ class Homescreen extends StatelessWidget {
             ),
             smallSize: 9,
             backgroundColor: Colors.redAccent,
-            child: SvgPicture.asset(
-              Imageasset.notification,
-            ),
+            child: SvgPicture.asset(Imageasset.notification),
           ),
         );
       },

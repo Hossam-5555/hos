@@ -124,65 +124,70 @@ Widget _buildBrands(_Palette p) {
             final name = brand.name ?? '';
             final selected = controller.selectedBrands.contains(brand.id);
 
-            return GestureDetector(
-              onTap: () => controller.toggleBrand(brand.id!),
-              child: SizedBox(
-                width: 64,
-                child: Column(
-                  children: [
-                    Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Container(
-                          width: 56,
-                          height: 56,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: p.surface,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Text(
-                            name.isEmpty ? '?' : name[0].toUpperCase(),
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                              color: p.text,
+            return Semantics(
+              label: name,
+              button: true,
+              selected: selected,
+              child: GestureDetector(
+                onTap: () => controller.toggleBrand(brand.id!),
+                child: SizedBox(
+                  width: 64,
+                  child: Column(
+                    children: [
+                      Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Container(
+                            width: 56,
+                            height: 56,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: p.surface,
+                              shape: BoxShape.circle,
                             ),
-                          ),
-                        ),
-                        if (selected)
-                          PositionedDirectional(
-                            end: -2,
-                            bottom: -2,
-                            child: Container(
-                              width: 20,
-                              height: 20,
-                              decoration: BoxDecoration(
-                                color: p.primary,
-                                shape: BoxShape.circle,
-                                border: Border.all(color: p.bg, width: 2),
-                              ),
-                              child: Icon(
-                                Icons.check_rounded,
-                                size: 12,
-                                color: p.onPrimary,
+                            child: Text(
+                              name.isEmpty ? '?' : name[0].toUpperCase(),
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                                color: p.text,
                               ),
                             ),
                           ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: p.text,
+                          if (selected)
+                            PositionedDirectional(
+                              end: -2,
+                              bottom: -2,
+                              child: Container(
+                                width: 20,
+                                height: 20,
+                                decoration: BoxDecoration(
+                                  color: p.primary,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: p.bg, width: 2),
+                                ),
+                                child: Icon(
+                                  Icons.check_rounded,
+                                  size: 12,
+                                  color: p.onPrimary,
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 8),
+                      Text(
+                        name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: p.text,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hos/core/conistant/app_colors.dart';
 import 'package:hos/core/conistant/imageasset.dart';
@@ -22,7 +23,7 @@ class Searchbar extends StatelessWidget {
     this.textInputAction,
     this.focusNode,
   });
-   Searchbar.reset({
+  Searchbar.reset({
     super.key,
     this.onPressedIcon,
     required this.title,
@@ -30,7 +31,7 @@ class Searchbar extends StatelessWidget {
     required this.mycontroller,
     this.textInputAction,
     this.focusNode,
-    this.ressetfeaild=true,
+    this.ressetfeaild = true,
   });
 
   @override
@@ -48,6 +49,7 @@ class Searchbar extends StatelessWidget {
         hintStyle: TextStyle(color: AppColors.grey),
 
         suffixIcon: Homescrenaction(
+          tooltip: 'Search'.tr,
           color: isDarkMode ? AppColors.white : AppColors.black,
           herotag: "",
           onPressed: onPressedIcon,

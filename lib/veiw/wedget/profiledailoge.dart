@@ -48,21 +48,18 @@ class _ComingSoonDialog extends StatelessWidget {
               // Close button
               Align(
                 alignment: Alignment.topRight,
-                child: GestureDetector(
-                  onTap: Get.back,
-                  child: Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      shape: BoxShape.circle,
-                    ),
-                    child:  Icon(
-                      Icons.close_rounded,
-                      color: AppColors.black,
-                      size: 18,
-                    ),
+                child: IconButton(
+                  tooltip: 'Close'.tr,
+                  onPressed: Get.back,
+                  constraints: const BoxConstraints.tightFor(
+                    width: 48,
+                    height: 48,
                   ),
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppColors.white,
+                    foregroundColor: AppColors.black,
+                  ),
+                  icon: const Icon(Icons.close_rounded, size: 18),
                 ),
               ),
 
@@ -84,7 +81,7 @@ class _ComingSoonDialog extends StatelessWidget {
 
               const SizedBox(height: 18),
 
-               Text(
+              Text(
                 'Coming Soon',
                 style: TextStyle(
                   fontSize: 24,

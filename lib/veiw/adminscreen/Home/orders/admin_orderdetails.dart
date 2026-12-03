@@ -219,6 +219,7 @@ class AdminOrderdetails extends StatelessWidget {
                   )
                 : Homescrenaction(
                     herotag: "location",
+                    tooltip: 'Open map'.tr,
                     backgroundColor: Color(0xFFE0E3E8),
                     child: Icon(Icons.location_on, color: Colors.black),
                     onPressed: () {
@@ -232,6 +233,7 @@ class AdminOrderdetails extends StatelessWidget {
           const SizedBox(width: 8),
           Homescrenaction(
             herotag: "phone",
+            tooltip: 'Call'.tr,
             backgroundColor: Color(0xFFE0E3E8),
             child: Icon(Icons.phone, color: Colors.black),
             onPressed: () => controller.makePhoneCall(),

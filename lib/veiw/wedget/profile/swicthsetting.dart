@@ -80,30 +80,47 @@ class SettingSwitchTile extends StatelessWidget {
               ],
             ),
           ),
-          GestureDetector(
-            onTap: () => onChanged(!value),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              width: w * 0.12,
-              height: 32,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: value ? activeColor : inactiveColor,
-              ),
-              child: AnimatedAlign(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOut,
-                alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 300),
-                  transitionBuilder: (child, animation) => RotationTransition(
-                    turns: animation,
-                    child: ScaleTransition(scale: animation, child: child),
-                  ),
-                  child: KeyedSubtree(
-                    key: ValueKey<bool>(value),
-                    child: value ? onThumb : offThumb,
+          Semantics(
+            label: title,
+            value: value ? 'On' : 'Off',
+            toggled: value,
+            child: GestureDetector(
+              onTap: () => onChanged(!value),
+              child: SizedBox(
+                width: (w * 0.12).clamp(48.0, 64.0),
+                height: 48,
+                child: Center(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 300),
+                    width: (w * 0.12).clamp(48.0, 64.0),
+                    height: 32,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      color: value ? activeColor : inactiveColor,
+                    ),
+                    child: AnimatedAlign(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                      alignment: value
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        transitionBuilder: (child, animation) =>
+                            RotationTransition(
+                              turns: animation,
+                              child: ScaleTransition(
+                                scale: animation,
+                                child: child,
+                              ),
+                            ),
+                        child: KeyedSubtree(
+                          key: ValueKey<bool>(value),
+                          child: value ? onThumb : offThumb,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

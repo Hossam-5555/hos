@@ -189,8 +189,7 @@ class _KpiCard extends StatelessWidget {
                 duration: const Duration(milliseconds: 500),
                 curve: Curves.easeOut,
                 builder: (context, value, child) {
-                  return 
-                  PriceText(value,color: color,);
+                  return PriceText(value, color: color);
                 },
               ),
             ),
@@ -530,6 +529,10 @@ class _BestSellingProductsCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(11),
                     child: CachedNetworkImage(
                       imageUrl: product.image ?? '',
+                      memCacheWidth:
+                          (75 * MediaQuery.devicePixelRatioOf(context)).round(),
+                      memCacheHeight:
+                          (75 * MediaQuery.devicePixelRatioOf(context)).round(),
                       fit: BoxFit.cover,
                       placeholder: (context, url) => const Center(
                         child: SizedBox(

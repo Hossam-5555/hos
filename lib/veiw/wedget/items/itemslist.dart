@@ -80,37 +80,42 @@ class AppChip extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: 10),
-      child: GestureDetector(
-        onTap: onTap,
-        child: AnimatedContainer(
-          margin: EdgeInsets.all(2),
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
-          decoration: BoxDecoration(
-            color: isSelected ? chipPrimary : chipBg,
-            borderRadius: BorderRadius.circular(30),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon == true) ...[
-                Icon(
-                  Icons.discount,
-                  size: 16,
-                  color: isSelected ? chipOnPrimary : chipTextSecondary,
+      child: Semantics(
+        label: label,
+        button: true,
+        selected: isSelected,
+        child: GestureDetector(
+          onTap: onTap,
+          child: AnimatedContainer(
+            margin: EdgeInsets.all(2),
+            duration: const Duration(milliseconds: 200),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
+            decoration: BoxDecoration(
+              color: isSelected ? chipPrimary : chipBg,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon == true) ...[
+                  Icon(
+                    Icons.discount,
+                    size: 16,
+                    color: isSelected ? chipOnPrimary : chipTextSecondary,
+                  ),
+                  const SizedBox(width: 5),
+                ],
+                Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                    color: isSelected ? chipOnPrimary : chipTextSecondary,
+                  ),
                 ),
-                const SizedBox(width: 5),
               ],
-              Text(
-                label,
-                maxLines: 1,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                  color: isSelected ? chipOnPrimary : chipTextSecondary,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

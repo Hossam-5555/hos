@@ -210,7 +210,9 @@ class ShoppingCartPage extends StatelessWidget {
                                         16.0,
                                         22.0,
                                       ),
-                                      color: Colors.white,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onPrimary,
                                     ),
                                   ),
                                 ],
@@ -225,7 +227,9 @@ class ShoppingCartPage extends StatelessWidget {
                                         "لا يمكن تنفيذ العملية",
                                       );
                               },
-                              buttonColor: Colors.black,
+                              buttonColor: Theme.of(
+                                context,
+                              ).colorScheme.primary,
                               statusrequest: Statusrequest.none,
                             ),
                           ),

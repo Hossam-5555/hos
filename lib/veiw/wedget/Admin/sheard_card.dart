@@ -87,203 +87,216 @@ class _CategoryCardState extends State<CategoryCard> {
         final hasPrice = widget.price != null;
         final stockText = widget.stock ?? '';
 
-        return GestureDetector(
-          onTap: () {
-            if (_showActions) {
-              _hideActions();
-            } else {
-              widget.onTap();
-            }
-          },
-          onLongPress: () {
-            if (widget.inHome != true) {
-              setState(() => _showActions = true);
-            }
-          },
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            transform: Matrix4.translationValues(0, _showActions ? -7 : 0, 0),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(radius),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withAlpha(_showActions ? 33 : 13),
-                  blurRadius: _showActions ? 20 : 14,
-                  offset: Offset(0, _showActions ? 10 : 5),
-                ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(radius),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  // صورة القسم كخلفية للكارت بالكامل
-                  CachedNetworkImage(
-                    imageUrl: widget.imageUrl,
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) => const Center(
-                      child: SizedBox(
-                        width: 25,
-                        height: 25,
-                        child: CircularProgressIndicator(strokeWidth: 2.5),
-                      ),
-                    ),
-                    errorWidget: (context, url, error) => const Center(
-                      child: Icon(
-                        Icons.image_not_supported_rounded,
-                        color: Colors.grey,
-                        size: 30,
-                      ),
-                    ),
+        return Semantics(
+          label: categoryName,
+          button: true,
+          child: GestureDetector(
+            onTap: () {
+              if (_showActions) {
+                _hideActions();
+              } else {
+                widget.onTap();
+              }
+            },
+            onLongPress: () {
+              if (widget.inHome != true) {
+                setState(() => _showActions = true);
+              }
+            },
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              transform: Matrix4.translationValues(0, _showActions ? -7 : 0, 0),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surface,
+                borderRadius: BorderRadius.circular(radius),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withAlpha(_showActions ? 33 : 13),
+                    blurRadius: _showActions ? 20 : 14,
+                    offset: Offset(0, _showActions ? 10 : 5),
                   ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(radius),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    // صورة القسم كخلفية للكارت بالكامل
+                    CachedNetworkImage(
+                      imageUrl: widget.imageUrl,
+                      memCacheWidth:
+                          (w * MediaQuery.devicePixelRatioOf(context)).round(),
+                      memCacheHeight: constraints.maxHeight.isFinite
+                          ? (constraints.maxHeight *
+                                    MediaQuery.devicePixelRatioOf(context))
+                                .round()
+                          : null,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) => const Center(
+                        child: SizedBox(
+                          width: 25,
+                          height: 25,
+                          child: CircularProgressIndicator(strokeWidth: 2.5),
+                        ),
+                      ),
+                      errorWidget: (context, url, error) => const Center(
+                        child: Icon(
+                          Icons.image_not_supported_rounded,
+                          color: Colors.grey,
+                          size: 30,
+                        ),
+                      ),
+                    ),
 
-                  // اسم القسم / المنتج (والسعر والمخزون)
-                  AnimatedPositioned(
-                    duration: const Duration(milliseconds: 200),
-                    curve: Curves.easeOut,
-                    left: edge,
-                    right: edge,
-                    bottom: _showActions ? btnH + edge + 6 : edge + 2,
-                    child: AnimatedOpacity(
-                      duration: const Duration(milliseconds: 150),
-                      opacity: _showActions ? 0 : 1,
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: (w * 0.065).clamp(6.0, 12.0),
-                          vertical: (w * 0.05).clamp(5.0, 9.0),
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withAlpha(82),
-                          borderRadius: BorderRadius.circular(
-                            (radius * 0.7).clamp(8.0, 14.0),
+                    // اسم القسم / المنتج (والسعر والمخزون)
+                    AnimatedPositioned(
+                      duration: const Duration(milliseconds: 200),
+                      curve: Curves.easeOut,
+                      left: edge,
+                      right: edge,
+                      bottom: _showActions ? btnH + edge + 6 : edge + 2,
+                      child: AnimatedOpacity(
+                        duration: const Duration(milliseconds: 150),
+                        opacity: _showActions ? 0 : 1,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: (w * 0.065).clamp(6.0, 12.0),
+                            vertical: (w * 0.05).clamp(5.0, 9.0),
                           ),
-                          border: Border.all(color: Colors.white.withAlpha(41)),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withAlpha(82),
+                            borderRadius: BorderRadius.circular(
+                              (radius * 0.7).clamp(8.0, 14.0),
+                            ),
+                            border: Border.all(
+                              color: Colors.white.withAlpha(41),
+                            ),
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                categoryName,
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: nameSize,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              hasPrice && stockText != ""
+                                  ? Flexible(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: PriceText(
+                                          widget.price!,
+                                          color: Colors.amberAccent,
+                                        ),
+                                      ),
+                                    )
+                                  : SizedBox.shrink(),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  if (stockText.isNotEmpty)
+                                    Flexible(
+                                      child: Text(
+                                        widget.inHome != true &&
+                                                hasPrice == false &&
+                                                stockText == "item"
+                                            ? "${widget.itemscount} Products"
+                                            : stockText,
+                                        textAlign: TextAlign.center,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          color: AppColors.white,
+                                          fontSize: subSize,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
+                      ),
+                    ),
+
+                    // الأزرار تظهر فقط بعد الضغط المطول
+                    AnimatedPositioned(
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOutBack,
+                      left: edge,
+                      right: edge,
+                      bottom: _showActions ? edge : -(btnH + 13),
+                      child: AnimatedOpacity(
+                        duration: const Duration(milliseconds: 150),
+                        opacity: _showActions ? 1 : 0,
+                        child: Row(
                           children: [
-                            Text(
-                              categoryName,
-                              textAlign: TextAlign.center,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: nameSize,
-                                fontWeight: FontWeight.bold,
+                            Expanded(
+                              child: _buildActionButton(
+                                icon: Icons.edit_rounded,
+                                label: "edit".tr,
+                                color: Colors.blueAccent,
+                                onTap: widget.onEdit,
+                                height: btnH,
+                                iconSize: btnIcon,
+                                fontSize: btnFont,
+                                radius: (radius * 0.7).clamp(8.0, 14.0),
                               ),
                             ),
-                            hasPrice && stockText != ""
-                                ? Flexible(
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: PriceText(
-                                        widget.price!,
-                                        color: Colors.amberAccent,
-                                      ),
-                                    ),
-                                  )
-                                : SizedBox.shrink(),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
-                                if (stockText.isNotEmpty)
-                                  Flexible(
-                                    child: Text(
-                                      widget.inHome != true &&
-                                              hasPrice == false &&
-                                              stockText == "item"
-                                          ? "${widget.itemscount} Products"
-                                          : stockText,
-                                      textAlign: TextAlign.center,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        color: AppColors.white,
-                                        fontSize: subSize,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                              ],
+                            SizedBox(width: compact ? 5 : 8),
+                            Expanded(
+                              child: _buildActionButton(
+                                icon: Icons.delete_rounded,
+                                label: "delete".tr,
+                                color: Colors.redAccent,
+                                onTap: widget.onDelete,
+                                height: btnH,
+                                iconSize: btnIcon,
+                                fontSize: btnFont,
+                                radius: (radius * 0.7).clamp(8.0, 14.0),
+                              ),
                             ),
                           ],
                         ),
                       ),
                     ),
-                  ),
 
-                  // الأزرار تظهر فقط بعد الضغط المطول
-                  AnimatedPositioned(
-                    duration: const Duration(milliseconds: 220),
-                    curve: Curves.easeOutBack,
-                    left: edge,
-                    right: edge,
-                    bottom: _showActions ? edge : -(btnH + 13),
-                    child: AnimatedOpacity(
-                      duration: const Duration(milliseconds: 150),
-                      opacity: _showActions ? 1 : 0,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: _buildActionButton(
-                              icon: Icons.edit_rounded,
-                              label: "edit".tr,
-                              color: Colors.blueAccent,
-                              onTap: widget.onEdit,
-                              height: btnH,
-                              iconSize: btnIcon,
-                              fontSize: btnFont,
-                              radius: (radius * 0.7).clamp(8.0, 14.0),
+                    // زر إغلاق صغير بعد ظهور الخيارات (يدعم RTL)
+                    if (_showActions)
+                      PositionedDirectional(
+                        top: edge - 2,
+                        end: edge - 2,
+                        child: Tooltip(
+                          message: 'Close'.tr,
+                          child: IconButton(
+                            onPressed: _hideActions,
+                            constraints: const BoxConstraints.tightFor(
+                              width: 48,
+                              height: 48,
                             ),
-                          ),
-                          SizedBox(width: compact ? 5 : 8),
-                          Expanded(
-                            child: _buildActionButton(
-                              icon: Icons.delete_rounded,
-                              label: "delete".tr,
-                              color: Colors.redAccent,
-                              onTap: widget.onDelete,
-                              height: btnH,
-                              iconSize: btnIcon,
-                              fontSize: btnFont,
-                              radius: (radius * 0.7).clamp(8.0, 14.0),
+                            style: IconButton.styleFrom(
+                              backgroundColor: Colors.black.withAlpha(107),
+                              foregroundColor: Colors.white,
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  // زر إغلاق صغير بعد ظهور الخيارات (يدعم RTL)
-                  if (_showActions)
-                    PositionedDirectional(
-                      top: edge - 2,
-                      end: edge - 2,
-                      child: GestureDetector(
-                        onTap: _hideActions,
-                        child: Container(
-                          width: closeSize,
-                          height: closeSize,
-                          decoration: BoxDecoration(
-                            color: Colors.black.withAlpha(107),
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Colors.white.withAlpha(64),
+                            icon: Icon(
+                              Icons.close_rounded,
+                              size: closeSize * 0.6,
                             ),
-                          ),
-                          child: Icon(
-                            Icons.close_rounded,
-                            color: Colors.white,
-                            size: closeSize * 0.6,
                           ),
                         ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

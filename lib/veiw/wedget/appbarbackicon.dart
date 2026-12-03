@@ -107,6 +107,7 @@ class Homescrenaction extends StatelessWidget {
     this.size,
     this.backgroundColor,
     this.borderColor,
+    this.tooltip,
   });
 
   final String herotag;
@@ -116,6 +117,7 @@ class Homescrenaction extends StatelessWidget {
   final double? size;
   final Color? backgroundColor;
   final Color? borderColor;
+  final String? tooltip;
 
   // Shared sizing used by every Homescrenaction and the AppBar leading.
   static double sizeOf(BuildContext context) =>
@@ -129,6 +131,28 @@ class Homescrenaction extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final buttonSize = size ?? sizeOf(context);
 
+    final tooltipLabel = tooltip ?? (herotag.isEmpty ? null : herotag);
+    Widget action = InkWell(
+      customBorder: const CircleBorder(),
+      onTap: onPressed,
+      child: Center(
+        // Icons passed as child follow the same size as the leading icon.
+        child: IconTheme.merge(
+          data: IconThemeData(
+            size: (buttonSize * 0.40).clamp(18.0, 21.0),
+            color: isDark ? AppColors.editBackground : AppColors.black,
+          ),
+          child: child,
+        ),
+      ),
+    );
+    if (tooltipLabel != null) {
+      action = Tooltip(
+        message: tooltipLabel,
+        child: Semantics(label: tooltipLabel, button: true, child: action),
+      );
+    }
+
     return Hero(
       tag: herotag,
       child: Material(
@@ -141,20 +165,7 @@ class Homescrenaction extends StatelessWidget {
             shape: BoxShape.circle,
             color: backgroundColor ?? color ?? AppColors.editBackground,
           ),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onPressed,
-            child: Center(
-              // Icons passed as child follow the same size as the leading icon.
-              child: IconTheme.merge(
-                data: IconThemeData(
-                  size: (buttonSize * 0.40).clamp(18.0, 21.0),
-                  color: isDark ? AppColors.editBackground : AppColors.black,
-                ),
-                child: child,
-              ),
-            ),
-          ),
+          child: action,
         ),
       ),
     );

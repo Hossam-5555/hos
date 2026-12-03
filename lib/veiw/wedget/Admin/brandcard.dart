@@ -167,17 +167,19 @@ class Brandcard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     IconButton(
-                      visualDensity: VisualDensity.compact,
-                      constraints: const BoxConstraints(),
-                      padding: EdgeInsets.all(r.s(7)),
+                      constraints: const BoxConstraints.tightFor(
+                        width: 48,
+                        height: 48,
+                      ),
                       tooltip: "Edit Brand".tr,
                       onPressed: onEdit,
                       icon: Icon(Icons.edit_outlined, size: r.s(19)),
                     ),
                     IconButton(
-                      visualDensity: VisualDensity.compact,
-                      constraints: const BoxConstraints(),
-                      padding: EdgeInsets.all(r.s(7)),
+                      constraints: const BoxConstraints.tightFor(
+                        width: 48,
+                        height: 48,
+                      ),
                       tooltip: "Delete".tr,
                       onPressed: () => _onDelete(context),
                       icon: Icon(

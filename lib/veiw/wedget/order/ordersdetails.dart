@@ -418,6 +418,12 @@ Widget itemsSection(OrderModel order) {
                     ),
                     child: CachedNetworkImage(
                       imageUrl: item.image.toString(),
+                      memCacheWidth:
+                          (r.s(70) * MediaQuery.devicePixelRatioOf(context))
+                              .round(),
+                      memCacheHeight:
+                          (r.s(70) * MediaQuery.devicePixelRatioOf(context))
+                              .round(),
                       fit: BoxFit.contain,
                       placeholder: (_, _) {
                         return Center(
@@ -557,7 +563,7 @@ Widget detailRow({
   return Builder(
     builder: (context) {
       final r = Rsp.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+      final isDark = Theme.of(context).brightness == Brightness.dark;
 
       return Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -566,7 +572,9 @@ Widget detailRow({
             width: r.s(38),
             height: r.s(38),
             decoration: BoxDecoration(
-              color: isDark ?AppColors.darkShadow.withAlpha(100) : const Color(0xFFE0E3E8),
+              color: isDark
+                  ? AppColors.darkShadow.withAlpha(100)
+                  : const Color(0xFFE0E3E8),
               borderRadius: BorderRadius.circular(r.s(12)),
             ),
             child: Icon(icon, size: r.s(19)),
