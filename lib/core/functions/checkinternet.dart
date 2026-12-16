@@ -12,9 +12,9 @@ Future<bool> checkinterner() async {
   } on SocketException {
     return false;
   } on TimeoutException {
-    return false;
+    return true;
   } catch (_) {
-    return false;
+    return true;
   }
 }
 

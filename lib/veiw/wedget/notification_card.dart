@@ -55,12 +55,6 @@ class NotificationCard extends StatelessWidget {
         ? primaryColor.withAlpha(isDark ? 51 : 20)
         : (isDark ? AppColors.darkSurface : AppColors.lightSurface);
 
-    final borderColor = isSelected
-        ? primaryColor.withAlpha(102) // بدلاً من 0.4
-        : (isDark
-              ? AppColors.white.withAlpha(13) // بدلاً من 0.05
-              : AppColors.black.withAlpha(40)); // بدلاً من 0.04
-
     return Padding(
       padding: EdgeInsets.symmetric(
         vertical: isTablet ? 6 : 4,
@@ -72,8 +66,7 @@ class NotificationCard extends StatelessWidget {
           onLongPress: onLongPress,
           onTap: onTap,
           borderRadius: BorderRadius.circular(22),
-          splashColor: primaryColor.withAlpha(13), // بدلاً من 0.05
-          highlightColor: primaryColor.withAlpha(5), // بدلاً من 0.02
+
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
@@ -81,27 +74,15 @@ class NotificationCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: cardBg,
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(
-                color: borderColor,
-                width: isSelected ? 1.5 : 1,
-              ),
+
               boxShadow: isSelected
                   ? [
                       BoxShadow(
                         color: primaryColor.withAlpha(31), // بدلاً من 0.12
-                        blurRadius: 8,
-                        offset: const Offset(0, 0.5),
+                        offset: const Offset(0, 0.1),
                       ),
                     ]
-                  : [
-                      BoxShadow(
-                        color: AppColors.black.withAlpha(
-                          8,
-                        ), // بدلاً من 0.3 و 0.03
-                        blurRadius: 5,
-                        offset: const Offset(0, 0.5),
-                      ),
-                    ],
+                  : null,
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,

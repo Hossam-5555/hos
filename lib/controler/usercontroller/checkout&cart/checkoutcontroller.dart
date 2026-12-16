@@ -44,7 +44,7 @@ class Checkoutcontroller extends GetxController {
   bool isCouponLoading = false;
   String? couponError;
   double get productsTotal => double.tryParse(totalprice) ?? 0;
-  double get total => productsTotal - couponDiscount + 50;
+  double get total => productsTotal - couponDiscount ;
   Future<void> applyCoupon() async {
     final code = coubonecontroller!.text.trim();
     if (code.isEmpty) {
